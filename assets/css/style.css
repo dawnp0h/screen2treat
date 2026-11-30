@@ -1390,3 +1390,7 @@ table.compare li { margin: 0 0 0.6rem; }
 table.compare li:last-child { margin-bottom: 0; }
 #response details.model-drop + details.model-drop + details.model-drop { border-top: 0 !important; border-bottom: 1px solid var(--rule); }
 @media (max-width: 640px) { table.compare { min-width: 36rem; } }
+.ref-bubble { position: fixed; z-index: 1000; max-width: min(26rem, calc(100vw - 24px)); padding: 0.75rem 0.9rem; background: var(--bg); color: var(--text); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.12); font-family: var(--sans); font-size: 0.8rem; line-height: 1.5; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s; overflow-wrap: anywhere; }
+.ref-bubble.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.ref-bubble a { color: inherit; }
+@media print { .ref-bubble { display: none; } }

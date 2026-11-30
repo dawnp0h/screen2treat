@@ -1018,6 +1018,58 @@ document.addEventListener("click", function (e) {
     setTimeout(function () { void li.offsetWidth; li.classList.add("ref-flash"); }, 450);
     setTimeout(function () { li.classList.remove("ref-flash"); }, 2400);
   });
+
+  /* Reference bubble on hover or keyboard focus */
+  var bubble = document.createElement("div");
+  bubble.className = "ref-bubble";
+  bubble.setAttribute("role", "tooltip");
+  bubble.id = "ref-bubble";
+  document.body.appendChild(bubble);
+  var current = null;
+  function showBubble(a) {
+    var li = document.getElementById(a.getAttribute("href").slice(1));
+    if (!li) return;
+    current = a;
+    bubble.innerHTML = li.innerHTML;
+    a.setAttribute("aria-describedby", "ref-bubble");
+    bubble.classList.add("show");
+    var r = a.getBoundingClientRect(), bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var left = Math.min(Math.max(12, r.left + r.width / 2 - bw / 2), vw - bw - 12);
+    var top = r.top - bh - 10;
+    var below = top < 70;
+    if (below) top = r.bottom + 10;
+    if (top + bh > vh - 8 && !below) top = Math.max(8, vh - bh - 8);
+    bubble.style.left = left + "px";
+    bubble.style.top = top + "px";
+  }
+  function hideBubble() {
+    if (current) current.removeAttribute("aria-describedby");
+    current = null;
+    bubble.classList.remove("show");
+  }
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  if (canHover) {
+    document.addEventListener("mouseover", function (e) {
+      var a = e.target.closest && e.target.closest("a.cite-link");
+      if (a && a !== current) showBubble(a);
+    });
+    document.addEventListener("mouseout", function (e) {
+      var a = e.target.closest && e.target.closest("a.cite-link");
+      if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) hideBubble();
+    });
+  }
+  document.addEventListener("focusin", function (e) {
+    var a = e.target.closest && e.target.closest("a.cite-link");
+    if (a) showBubble(a);
+  });
+  document.addEventListener("focusout", function (e) {
+    if (e.target.closest && e.target.closest("a.cite-link")) hideBubble();
+  });
+  window.addEventListener("scroll", hideBubble, { passive: true });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("a.cite-link")) hideBubble();
+  });
 })();
 
 // ---------- Undo the last jump: return to where the reader was ----------
