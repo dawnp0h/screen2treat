@@ -1380,3 +1380,13 @@ details.sec-drop + details.delays-drop { margin-top: 0 !important; border-top: 0
 .inline-icon { display: inline-flex; width: 1.3em; height: 1.3em; align-items: center; justify-content: center; border: 1px solid var(--rule); border-radius: 50%; vertical-align: -0.22em; margin: 0 0.15em; } .inline-icon svg { width: 0.9em; height: 0.9em; }
 .inline-icon { color: var(--text); }
 .home .cta a { display: table; margin-bottom: 0.9rem; } .home .cta small { margin-top: 0; }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0 0.5rem; }
+table.compare { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.9rem; line-height: 1.55; color: var(--text); }
+table.compare th, table.compare td { text-align: left; vertical-align: top; padding: 0.9rem 0.8rem; border-top: 1px solid var(--rule); }
+table.compare thead th { font-weight: 600; border-top: 0; border-bottom: 1px solid var(--text); }
+table.compare tbody th { font-weight: 600; white-space: nowrap; width: 7.5rem; }
+table.compare ul { margin: 0; padding-left: 1.1rem; }
+table.compare li { margin: 0 0 0.6rem; }
+table.compare li:last-child { margin-bottom: 0; }
+#response details.model-drop + details.model-drop + details.model-drop { border-top: 0 !important; border-bottom: 1px solid var(--rule); }
+@media (max-width: 640px) { table.compare { min-width: 36rem; } }
