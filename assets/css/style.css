@@ -1394,3 +1394,20 @@ table.compare li:last-child { margin-bottom: 0; }
 .ref-bubble.show { opacity: 1; visibility: visible; transform: translateY(0); }
 .ref-bubble a { color: inherit; }
 @media print { .ref-bubble { display: none; } }
+
+/* About page, streamlined */
+#about h1.about-question { font-family: var(--serif); font-size: clamp(1.9rem, 4.2vw, 2.6rem); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); margin: 1.75rem 0 1.1rem; max-width: 22ch; }
+#about .about-answer { font-size: 1.2rem; color: var(--muted); }
+#about .about-answer .logo { color: var(--text); }
+#about .about-refrain { margin: 1.4rem 0 0; padding-left: 1rem; border-left: 2px solid var(--rule); }
+#about .about-refrain em { display: block; font-family: var(--serif); font-size: 1.1rem; line-height: 1.7; color: var(--text); }
+#about .section .about-refrain + .privacy-h { margin-top: 3rem; }
+#about .about-links a { display: block; color: inherit; text-decoration: none; }
+#about .about-links li { padding: 1rem 0; }
+#about .about-links a:hover .lab-name { text-decoration: underline; text-underline-offset: 3px; }
+#about .about-note { font-family: var(--sans); font-size: 0.86rem; line-height: 1.6; color: var(--muted); margin: 0.9rem 0 0; }
+#about .lab-tag { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.45rem; font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; vertical-align: 0.15em; }
+#about .labs .lab-links { margin-top: 0.5rem; }
+#about .labs + .about-note + .about-quote { margin-top: 3rem; }
+#about .about-note + .labs-note { margin-top: 2rem; }
+#about .labs-note + .privacy-h { margin-top: 3rem; }
