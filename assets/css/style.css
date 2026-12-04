@@ -1443,3 +1443,12 @@ table.compare li:last-child { margin-bottom: 0; }
 #about .about-note + .about-note { margin-top: 0.35rem; }
 #about .labs + .about-quote { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
 #about .labs + .about-quote { margin-top: 2.75rem; padding-top: 0; border-top: 0; }
+
+/* About page, person behind the result as chat bubbles */
+div.chat { display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; margin: 1.75rem 0 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: clamp(1.02rem, 2vw, 1.2rem); line-height: 1.3; letter-spacing: -0.01em; }
+div.chat .bubble { position: relative; display: inline-block; max-width: 88%; padding: 0.55em 0.85em 0.6em; border-radius: 1.05em 1.05em 0.3em 1.05em; background: var(--bubble); color: var(--text); font-weight: 400; }
+div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.32em; bottom: 0; width: 0.7em; height: 0.7em; background: radial-gradient(circle at 100% 0, transparent 0.68em, var(--bubble) 0.7em); }
+.js div.chat .bubble { opacity: 0; transform: translateY(26px) scale(0.6); transform-origin: 100% 100%; }
+.js div.chat .bubble.sent { animation: msgSend 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
+#about div.chat + .about-note { margin-top: 2.25rem; }
+@media (prefers-reduced-motion: reduce) { .js div.chat .bubble { opacity: 1; transform: none; animation: none; } }

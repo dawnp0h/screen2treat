@@ -785,7 +785,7 @@ document.addEventListener("click", function (e) {
 
 /* Chat bubbles: sent one after the other, then delivered, then (if set) seen */
 (function () {
-  var heads = document.querySelectorAll("h1.chat");
+  var heads = document.querySelectorAll("h1.chat, div.chat");
   if (!heads.length) return;
   document.documentElement.classList.add("js");
   heads.forEach(function (h) {
