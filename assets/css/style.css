@@ -1437,3 +1437,4 @@ table.compare li:last-child { margin-bottom: 0; }
 #about .labs-note { line-height: 1.7; }
 #about .labs .lab-links { margin-top: 0.45rem; }
 #about .labs + .about-note + .about-quote { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+#about .about-refrain + .about-note { margin-top: 1.75rem; }
