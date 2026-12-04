@@ -1440,3 +1440,6 @@ table.compare li:last-child { margin-bottom: 0; }
 #about .about-refrain + .about-note { margin-top: 1.75rem; }
 #about h1.about-question { font-size: clamp(1.6rem, 3.4vw, 2.15rem); max-width: none; }
 @media (max-width: 600px) { #about h1.about-question { font-size: clamp(1.2rem, 5.4vw, 1.6rem); } }
+#about .about-note + .about-note { margin-top: 0.35rem; }
+#about .labs + .about-quote { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+#about .labs + .about-quote { margin-top: 2.75rem; padding-top: 0; border-top: 0; }
