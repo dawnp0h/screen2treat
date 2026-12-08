@@ -1464,3 +1464,4 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about h1.about-question .tw-caret { width: 3px; margin-right: -3px; }
 #about h1.about-question { margin: 2.25rem 0 2rem; }
 #about h1.about-question { margin: 3.25rem 0 3rem; }
+#about h1.about-question { line-height: 1.6; }
