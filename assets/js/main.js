@@ -1138,7 +1138,7 @@ document.addEventListener("click", function (e) {
   var h = document.querySelector("#about h1.about-question");
   if (!h || !("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var lines = ["Countries have started screening.", "Can they treat what they find?"];
+  var lines = ["A test is the first step.", "No one should be left without the help that follows."];
   h.setAttribute("aria-label", lines.join(" "));
   h.innerHTML = "";
   var chars = [], starts = [];

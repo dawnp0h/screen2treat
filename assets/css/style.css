@@ -1467,3 +1467,6 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about h1.about-question { line-height: 1.6; }
 #about h1.about-question { font-size: clamp(1.4rem, 2.9vw, 1.85rem); }
 @media (max-width: 600px) { #about h1.about-question { font-size: clamp(1.1rem, 4.8vw, 1.4rem); } }
+#about h1.about-question { text-wrap: balance; }
+#about h1.about-question .tw-line { display: block; text-wrap: balance; }
+#about h1.about-question .tw-line + br { display: none; }
