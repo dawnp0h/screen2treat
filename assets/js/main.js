@@ -1208,7 +1208,8 @@ document.addEventListener("click", function (e) {
     function type() {
       if (my !== run) return;
       var c = chars[i]; c.classList.add("on"); placeAfter(i);
-      var d = delayFor(c.textContent, i < starts[1] ? 0 : 1);
+      var slowFrom = starts[1] + lines[1].indexOf("without");
+      var d = delayFor(c.textContent, i < slowFrom ? 0 : 1);
       i++;
       setTimeout(step, d);
     }
