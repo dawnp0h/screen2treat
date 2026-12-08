@@ -1171,7 +1171,13 @@ document.addEventListener("click", function (e) {
     caret.classList.remove("done"); placeAtLineStart(0);
   }
   function delayFor(c, line) {
-    var d = line === 0 ? 30 + Math.random() * 40 : 55 + Math.random() * 75;
+    if (line === 0) {
+      var f = 16 + Math.random() * 22;
+      if (c === " ") f += 10 + Math.random() * 20;
+      if (/[,.?]/.test(c)) f += 60;
+      return f;
+    }
+    var d = 55 + Math.random() * 75;
     if (c === " ") d += 25 + Math.random() * 60;
     if (/[,.?]/.test(c)) d += 120 + Math.random() * 120;
     if (Math.random() < 0.06) d += 180 + Math.random() * 220;
