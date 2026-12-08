@@ -1138,7 +1138,7 @@ document.addEventListener("click", function (e) {
   var h = document.querySelector("#about h1.about-question");
   if (!h || !("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var lines = ["A test is half a step.", "No one should be left without the help that follows."];
+  var lines = ["A test is half a step.", "Care must follow."];
   h.setAttribute("aria-label", lines.join(" "));
   h.innerHTML = "";
   var chars = [], starts = [];
@@ -1208,7 +1208,7 @@ document.addEventListener("click", function (e) {
     function type() {
       if (my !== run) return;
       var c = chars[i]; c.classList.add("on"); placeAfter(i);
-      var slowFrom = starts[1] + lines[1].indexOf("without");
+      var slowFrom = starts[1];
       var d = delayFor(c.textContent, i < slowFrom ? 0 : 1);
       i++;
       setTimeout(step, d);
