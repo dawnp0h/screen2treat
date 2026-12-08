@@ -1453,3 +1453,11 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about div.chat + .about-note { margin-top: 2.25rem; }
 @media (prefers-reduced-motion: reduce) { .js div.chat .bubble { opacity: 1; transform: none; animation: none; } }
 #about .about-statement + .about-note { margin-top: 1.75rem; }
+
+/* About headline, typed */
+#about h1.about-question .tw-ch { opacity: 0; }
+#about h1.about-question .tw-ch.on { opacity: 1; }
+#about h1.about-question .tw-caret { display: inline-block; width: 2px; height: 0.92em; margin-right: -2px; background: currentColor; vertical-align: -0.08em; }
+#about h1.about-question .tw-caret.idle { animation: twBlink 1.05s steps(1) infinite; }
+#about h1.about-question .tw-caret.done { opacity: 0; animation: none; transition: opacity 0.4s ease; }
+@keyframes twBlink { 50% { opacity: 0; } }

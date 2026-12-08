@@ -1112,23 +1112,108 @@ document.addEventListener("click", function (e) {
   }
 })();
 
-// ---------- Logo dots bounce every 3 seconds while the landing page is in view ----------
+// ---------- Logo dots bounce every 3 seconds while the reader is on the site ----------
 (function () {
   var logo = document.querySelector(".head-logo");
-  var home = document.getElementById("home");
-  if (!logo || !home || !("IntersectionObserver" in window)) return;
+  if (!logo) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var visible = false, timer = null;
-  setTimeout(function () { logo.classList.add("dots-ready"); }, 3000);
+  var timer = null;
   function bounce() {
-    if (!visible) return;
     logo.classList.remove("dots-bounce");
     void logo.offsetWidth;
     logo.classList.add("dots-bounce");
   }
-  setTimeout(function () { new IntersectionObserver(function (entries) {
-    visible = entries[0].isIntersecting && entries[0].intersectionRatio > 0.5;
-    if (visible && !timer) { timer = setInterval(bounce, 3000); }
-    if (!visible && timer) { clearInterval(timer); timer = null; logo.classList.remove("dots-bounce"); }
-  }, { threshold: [0, 0.5, 1] }).observe(home); }, 2500);
+  function start() { if (!timer) timer = setInterval(bounce, 3000); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } logo.classList.remove("dots-bounce"); }
+  setTimeout(function () {
+    logo.classList.add("dots-ready");
+    if (!document.hidden) start();
+    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+  }, 3000);
+})();
+
+
+// ---------- About headline typed as if by a person ----------
+(function () {
+  var h = document.querySelector("#about h1.about-question");
+  if (!h || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var lines = ["Countries have started screening.", "Can they treat what they find?"];
+  h.setAttribute("aria-label", lines.join(" "));
+  h.innerHTML = "";
+  var chars = [], starts = [];
+  lines.forEach(function (line, li) {
+    var wrap = document.createElement("span");
+    wrap.className = "tw-line"; wrap.setAttribute("aria-hidden", "true");
+    starts.push(chars.length);
+    line.split("").forEach(function (c) {
+      var s = document.createElement("span");
+      s.className = "tw-ch"; s.textContent = c;
+      wrap.appendChild(s); chars.push(s);
+    });
+    h.appendChild(wrap);
+    if (li < lines.length - 1) h.appendChild(document.createElement("br"));
+  });
+  var caret = document.createElement("span");
+  caret.className = "tw-caret"; caret.setAttribute("aria-hidden", "true");
+  var run = 0, playing = false, shown = false;
+  function placeAfter(i) {
+    var el = chars[i];
+    el.parentNode.insertBefore(caret, el.nextSibling);
+  }
+  function placeAtLineStart(li) {
+    var first = chars[starts[li]];
+    first.parentNode.insertBefore(caret, first);
+  }
+  function reset() {
+    run++; playing = false;
+    chars.forEach(function (c) { c.classList.remove("on"); });
+    caret.classList.remove("done"); placeAtLineStart(0);
+  }
+  function delayFor(c, next) {
+    var d = 55 + Math.random() * 75;
+    if (c === " ") d += 25 + Math.random() * 60;
+    if (/[,.?]/.test(c)) d += 120 + Math.random() * 120;
+    if (Math.random() < 0.06) d += 180 + Math.random() * 220;
+    return d;
+  }
+  function play() {
+    reset(); playing = true; shown = true;
+    var my = run, i = 0;
+    caret.classList.remove("idle");
+    function step() {
+      if (my !== run) return;
+      if (i >= chars.length) {
+        playing = false; caret.classList.add("idle");
+        setTimeout(function () { if (my === run) caret.classList.add("done"); }, 2600);
+        return;
+      }
+      if (i === starts[1]) {
+        caret.classList.add("idle");
+        setTimeout(function () {
+          if (my !== run) return;
+          placeAtLineStart(1); caret.classList.remove("idle");
+          setTimeout(type, 420);
+        }, 1100);
+        return;
+      }
+      type();
+    }
+    function type() {
+      if (my !== run) return;
+      var c = chars[i]; c.classList.add("on"); placeAfter(i);
+      var d = delayFor(c.textContent);
+      i++;
+      setTimeout(step, d);
+    }
+    caret.classList.add("idle");
+    setTimeout(function () { if (my === run) { caret.classList.remove("idle"); type(); } }, 650);
+  }
+  reset();
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRatio >= 0.6) { if (!playing && !shown) play(); }
+      else if (!e.isIntersecting) { shown = false; reset(); }
+    });
+  }, { threshold: [0, 0.6, 1] }).observe(h);
 })();
