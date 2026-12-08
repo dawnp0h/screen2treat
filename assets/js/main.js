@@ -1129,7 +1129,7 @@ document.addEventListener("click", function (e) {
     logo.classList.add("dots-ready");
     if (!document.hidden) start();
     document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
-  }, 3000);
+  }, 3600);
 })();
 
 

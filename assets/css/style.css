@@ -1476,3 +1476,13 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about h1.about-question { margin-bottom: 0; }
 #about .page-header + .section { padding-top: 0; }
 #about h1.about-question { margin: 3.5rem 0 3.5rem; }
+
+/* Header logo on load: three grey dots, third inks to black, then all jump */
+@keyframes dotInk { from { background: #b5b5b5; } to { background: var(--text); } }
+.head-logo .logo-dots i { animation: dotIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards, dotJump 0.55s ease-in-out forwards; }
+.head-logo .logo-dots i:nth-child(1) { animation-delay: 0.8s, 2.45s; }
+.head-logo .logo-dots i:nth-child(2) { animation-delay: 1.05s, 2.63s; }
+.head-logo .logo-dots i:nth-child(3) { background: #b5b5b5; animation: dotIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards, dotInk 0.4s ease forwards, dotJump 0.55s ease-in-out forwards; animation-delay: 1.3s, 1.95s, 2.81s; }
+.head-logo.dots-ready .logo-dots i:nth-child(3) { background: var(--text); animation: none; }
+.head-logo.dots-bounce .logo-dots i:nth-child(3) { background: var(--text); animation: dotJump 0.55s ease-in-out both; animation-delay: 0.36s; }
+@media (prefers-reduced-motion: reduce) { .head-logo .logo-dots i, .head-logo .logo-dots i:nth-child(3) { opacity: 1; animation: none; } .head-logo .logo-dots i:nth-child(3) { background: var(--text); } }
