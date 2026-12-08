@@ -1487,3 +1487,6 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 .head-logo.dots-bounce .logo-dots i:nth-child(3) { background: var(--text); animation: dotJump 0.55s ease-in-out both; animation-delay: 0.36s; }
 @media (prefers-reduced-motion: reduce) { .head-logo .logo-dots i, .head-logo .logo-dots i:nth-child(3) { opacity: 1; animation: none; } .head-logo .logo-dots i:nth-child(3) { background: var(--text); } }
 @keyframes dotJump { 0%, 100% { transform: none; } 45% { transform: translateY(-1.2px); } 75% { transform: translateY(0.3px); } }
+#about .about-statement + .about-scope { margin-top: 1.75rem; }
+#about .about-scope + .about-statement { margin-top: 1.75rem; }
+#about .about-scope { line-height: 1.7; }
