@@ -1470,3 +1470,5 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about h1.about-question { text-wrap: balance; }
 #about h1.about-question .tw-line { display: block; text-wrap: balance; }
 #about h1.about-question .tw-line + br { display: none; }
+#about .about-statement + .about-statement { margin-top: 1.25rem; }
+#about .about-statement + .labs-note { margin-top: 2.25rem; }
