@@ -1170,8 +1170,8 @@ document.addEventListener("click", function (e) {
     chars.forEach(function (c) { c.classList.remove("on"); });
     caret.classList.remove("done"); placeAtLineStart(0);
   }
-  function delayFor(c, next) {
-    var d = 55 + Math.random() * 75;
+  function delayFor(c, line) {
+    var d = line === 0 ? 30 + Math.random() * 40 : 55 + Math.random() * 75;
     if (c === " ") d += 25 + Math.random() * 60;
     if (/[,.?]/.test(c)) d += 120 + Math.random() * 120;
     if (Math.random() < 0.06) d += 180 + Math.random() * 220;
@@ -1202,7 +1202,7 @@ document.addEventListener("click", function (e) {
     function type() {
       if (my !== run) return;
       var c = chars[i]; c.classList.add("on"); placeAfter(i);
-      var d = delayFor(c.textContent);
+      var d = delayFor(c.textContent, i < starts[1] ? 0 : 1);
       i++;
       setTimeout(step, d);
     }

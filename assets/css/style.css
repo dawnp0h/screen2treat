@@ -1461,3 +1461,4 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about h1.about-question .tw-caret.idle { animation: twBlink 1.05s steps(1) infinite; }
 #about h1.about-question .tw-caret.done { opacity: 0; animation: none; transition: opacity 0.4s ease; }
 @keyframes twBlink { 50% { opacity: 0; } }
+#about h1.about-question .tw-caret { width: 3px; margin-right: -3px; }
