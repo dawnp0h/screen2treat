@@ -1527,3 +1527,5 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 }
 #about .lab-tag { display: inline-flex; align-items: center; gap: 0.4em; padding: 0; border: 0; border-radius: 0; margin-left: 0.6rem; font-size: 0.7rem; font-weight: 600; color: var(--text); vertical-align: 0.1em; }
 #about .lab-tag::before { content: ""; width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--text); flex: none; }
+#about .lab-tag { gap: 0.55em; }
+#about .lab-tag::before { width: 0.6em; height: 0.6em; background: #b5b5b5; box-shadow: 0.88em 0 0 #b5b5b5, 1.76em 0 0 var(--text); margin-right: 1.76em; }
