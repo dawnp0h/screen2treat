@@ -1537,7 +1537,7 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 /* Host tag stamp */
 #about .lab-tag { transform-origin: 50% 60%; transform: none; font-size: 0.56rem; padding: 0.14rem 0.42rem 0.12rem 0.48rem; letter-spacing: 0.13em; vertical-align: 0.2em; }
 #about .lab-tag.stamp-wait { opacity: 0; }
-#about .lab-tag.stamp-in { animation: hostStamp 0.5s cubic-bezier(0.3, 0, 0.2, 1) both; }
+#about .lab-tag.stamp-in { animation: hostStamp 0.125s cubic-bezier(0.3, 0, 0.2, 1) both; }
 @keyframes hostStamp {
   0%   { opacity: 0; transform: scale(2.4); filter: blur(1.5px); }
   55%  { opacity: 1; transform: scale(0.92); filter: blur(0); }

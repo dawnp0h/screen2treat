@@ -1241,7 +1241,7 @@ document.addEventListener("click", function (e) {
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
-        setTimeout(function () { tag.classList.remove("stamp-wait"); tag.classList.add("stamp-in"); }, 350);
+        setTimeout(function () { tag.classList.remove("stamp-wait"); tag.classList.add("stamp-in"); }, 90);
       } else {
         tag.classList.remove("stamp-in"); tag.classList.add("stamp-wait");
       }
