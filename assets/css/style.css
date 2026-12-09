@@ -1389,7 +1389,7 @@ table.compare ul { margin: 0; padding-left: 1.1rem; }
 table.compare li { margin: 0 0 0.6rem; }
 table.compare li:last-child { margin-bottom: 0; }
 #response details.model-drop + details.model-drop + details.model-drop { border-top: 0 !important; border-bottom: 1px solid var(--rule); }
-@media (max-width: 640px) { table.compare { min-width: 36rem; } }
+
 .ref-bubble { position: fixed; z-index: 1000; max-width: min(26rem, calc(100vw - 24px)); padding: 0.75rem 0.9rem; background: var(--bg); color: var(--text); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.12); font-family: var(--sans); font-size: 0.8rem; line-height: 1.5; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s; overflow-wrap: anywhere; }
 .ref-bubble.show { opacity: 1; visibility: visible; transform: translateY(0); }
 .ref-bubble a { color: inherit; }
@@ -1514,3 +1514,14 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about .progress-list + .about-quote { margin-top: 3rem; }
 #about .progress-list .review-title { display: block; margin-bottom: 0.35rem; color: var(--text); font-style: italic; }
 #about h2.about-group + .privacy-h { margin-top: 1.75rem; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+@media (max-width: 640px) {
+  table.compare, table.compare tbody, table.compare tr, table.compare th, table.compare td { display: block; width: auto; }
+  table.compare thead { display: none; }
+  table.compare th, table.compare td { border-top: 0; }
+  table.compare tbody tr + tr { border-top: 1px solid var(--rule); margin-top: 0.6rem; }
+  table.compare tbody th { white-space: normal; padding: 1.2rem 0 0.2rem; }
+  table.compare td { padding: 0.6rem 0 0.9rem; }
+  table.compare td + td { border-top: 1px solid var(--rule); }
+  table.compare td::before { content: attr(data-label); display: block; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.02em; color: var(--muted, #666); margin-bottom: 0.4rem; }
+}

@@ -1224,3 +1224,10 @@ document.addEventListener("click", function (e) {
     });
   }, { threshold: [0, 0.6, 1] }).observe(h);
 })();
+
+// ---------- Reference count, kept in step with the list ----------
+(function () {
+  var sum = document.getElementById("reference-list");
+  var n = document.querySelectorAll(".ref-list > li").length;
+  if (sum && n) sum.textContent = "Reference List (" + n + ")";
+})();
