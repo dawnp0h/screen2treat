@@ -1512,3 +1512,4 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about .about-statement + .labs-note { margin-top: 1.75rem; }
 #about .labs-note + h2.about-group { margin-top: 3.5rem; }
 #about .progress-list + .about-quote { margin-top: 3rem; }
+#about .progress-list .review-title { display: block; margin-bottom: 0.35rem; color: var(--text); font-style: italic; }
