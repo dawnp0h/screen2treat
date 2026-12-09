@@ -1509,3 +1509,6 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about .labs-note .terms-line { margin-top: 0.6rem; }
 #about .labs + h2.about-group { border-top: 0; padding-top: 0; margin-top: 3rem; }
 #about .labs + .labs-note { margin-top: 3rem; }
+#about .about-statement + .labs-note { margin-top: 1.75rem; }
+#about .labs-note + h2.about-group { margin-top: 3.5rem; }
+#about .progress-list + .about-quote { margin-top: 3rem; }
