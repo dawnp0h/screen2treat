@@ -1573,3 +1573,14 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 }
 @media (prefers-reduced-motion: reduce) { #about .progress-list li.is-current::before { animation: none; } }
 #about .progress-list .lab-links { margin-top: 0.45rem; }
+/* Timeline motion: dashes flow towards the next step, next node breathes */
+#about .progress-list li.is-current::after, #about .progress-list li.is-next::after { background-size: 1px 8px; animation: dashFlow 0.9s linear infinite; }
+#about .progress-list li.is-next::before { animation: nodeBreathe 2.4s ease-in-out infinite; }
+@keyframes dashFlow { from { background-position: 0 0; } to { background-position: 0 8px; } }
+@keyframes nodeBreathe {
+  0%, 100% { box-shadow: inset 0 0 0 1.5px #b5b5b5; transform: scale(1); }
+  50% { box-shadow: inset 0 0 0 1.5px #8a8a8a, 0 0 0 0.25rem rgba(181, 181, 181, 0.25); transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .progress-list li.is-current::after, #about .progress-list li.is-next::after, #about .progress-list li.is-next::before { animation: none; }
+}
