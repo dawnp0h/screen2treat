@@ -1609,3 +1609,13 @@ html[data-theme="dark"] #about .progress-list li.is-active::before { animation-n
 #about .progress-list .tl-date { line-height: 1.12; }
 #about .progress-list .tl-date { top: 0.135rem; }
 #about .labs + #project-progress, #about #project-progress { margin-top: 3.5rem; }
+/* Project Progress: later steps folded behind "See more" */
+#about .progress-list.is-folded li.is-active { display: none; }
+#about .progress-list li.tl-toggle { padding-top: 0; padding-bottom: 0.5rem; }
+#about .progress-list li.tl-toggle::before, #about .progress-list li.tl-toggle::after { content: none; }
+#about .progress-list li.is-active:nth-last-child(2)::after { bottom: 0; -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
+#about .progress-list li.is-active:last-child::after { bottom: -0.3rem; -webkit-mask: none; mask: none; }
+#about .progress-list.is-folded li.is-done::after { bottom: 0; -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
+#about .progress-list.is-folded li.is-done { padding-bottom: 1.6rem; }
+.tl-more { appearance: none; background: none; border: 0; padding: 0; font: inherit; font-family: var(--sans); font-size: 0.78rem; color: var(--muted); text-decoration: underline; text-decoration-color: #c9c9c9; text-underline-offset: 3px; cursor: pointer; }
+.tl-more:hover, .tl-more:focus-visible { color: var(--text); text-decoration-color: var(--text); }

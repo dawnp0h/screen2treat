@@ -1231,3 +1231,15 @@ document.addEventListener("click", function (e) {
   var n = document.querySelectorAll(".ref-list > li").length;
   if (sum && n) sum.textContent = "Reference List (" + n + ")";
 })();
+
+// ---------- Project Progress: See more / See less ----------
+(function () {
+  var list = document.getElementById("progress-list");
+  var btn = list && list.querySelector(".tl-more");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var open = list.classList.toggle("is-folded") === false;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "See less" : "See more";
+  });
+})();
