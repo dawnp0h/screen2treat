@@ -107,7 +107,7 @@
   }
 
   // ---------- Smooth, eased scrolling to sections ----------
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce) and (max-width: 0px)").matches;
+  var reduceMotion = document.documentElement.getAttribute("data-motion") === "reduced";
   function easeInOutCubic(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function headerOffset() {
     var h = document.querySelector(".site-header");
@@ -150,7 +150,7 @@
   (function () {
     var stats = document.querySelectorAll("#evidence .stat:not(.flip)");
     if (!stats.length || !("IntersectionObserver" in window)) return;
-    var noMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce) and (max-width: 0px)").matches;
+    var noMotion = document.documentElement.getAttribute("data-motion") === "reduced";
     if (noMotion) return;
     var NUM = /\d[\d,]*(?:\.\d+)?/g;
 
@@ -208,7 +208,7 @@
     if (!row) return;
     var cards = Array.prototype.slice.call(row.querySelectorAll(".stat.flip"));
     if (!cards.length) return;
-    var noMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce) and (max-width: 0px)").matches;
+    var noMotion = document.documentElement.getAttribute("data-motion") === "reduced";
     var STEP = 300;
 
     function half(cls, ch) {
@@ -331,7 +331,7 @@
     var rows = document.querySelectorAll(".people-row");
     if (!rows.length) return;
     if (!("IntersectionObserver" in window)) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce) and (max-width: 0px)").matches) return;
+    if (document.documentElement.getAttribute("data-motion") === "reduced") return;
     rows.forEach(function (row) {
       var people = Array.prototype.slice.call(row.querySelectorAll(".human"));
       var no = people.filter(function (h) { return h.classList.contains("no"); });
@@ -431,7 +431,7 @@
   (function () {
     var bars = document.querySelectorAll(".hbar-fill, .thr-fill, .target-bar span");
     if (!bars.length || !("IntersectionObserver" in window)) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce) and (max-width: 0px)").matches) return;
+    if (document.documentElement.getAttribute("data-motion") === "reduced") return;
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -460,7 +460,7 @@
   (function () {
     var grid = document.querySelector(".waffle-grid");
     if (!grid || !("IntersectionObserver" in window)) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce) and (max-width: 0px)").matches) return;
+    if (document.documentElement.getAttribute("data-motion") === "reduced") return;
     var on = Array.prototype.slice.call(grid.querySelectorAll(".on"));
     var timers = [], running = false;
     grid.classList.add("animated");
@@ -501,7 +501,7 @@
   (function () {
     var maps = document.querySelectorAll(".smap");
     if (!maps.length) return;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce) and (max-width: 0px)").matches;
+    var reduce = document.documentElement.getAttribute("data-motion") === "reduced";
     var setup = Array.prototype.map.call(maps, function (m) {
       var dots = Array.prototype.slice.call(m.querySelectorAll(".m-dot"));
       var rate = parseFloat(m.getAttribute("data-rate"));
@@ -723,7 +723,7 @@
     for (var d = it.el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
     var h = document.querySelector(".site-header");
     var y = it.el.getBoundingClientRect().top + window.pageYOffset - (h ? h.getBoundingClientRect().height : 0) - 24;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce) and (max-width: 0px)").matches;
+    var reduce = document.documentElement.getAttribute("data-motion") === "reduced";
     window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
     it.el.classList.remove("search-flash"); void it.el.offsetWidth; it.el.classList.add("search-flash");
     input.value = ""; render(""); input.blur();
@@ -778,7 +778,7 @@ document.addEventListener("click", function (e) {
   window.addEventListener("scroll", set, { passive: true });
   set();
   b.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "auto" : "smooth") });
     b.blur();
   });
 })();
@@ -897,19 +897,23 @@ document.addEventListener("click", function (e) {
   var sun = '<svg class="when-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>';
   var eye = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 9v6" /></svg>';
   var undoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4.5 9.5L9 5"/><path d="M4.5 9.5H14a5 5 0 0 1 0 10h-3"/></svg>';
+  var still = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.6 17.4L17.4 6.6"/></svg>';
   var chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
   var box = document.createElement("div");
   box.className = "tools";
   box.innerHTML =
     '<button type="button" class="tool-btn" id="toggle-theme" aria-pressed="false" aria-label="Night mode" title="Night mode">' + moon + sun + '</button>' +
     '<button type="button" class="tool-btn" id="toggle-palette" aria-pressed="false" aria-label="Colour-accessible palette" title="Colour-accessible palette">' + eye + '</button>' +
+    '<button type="button" class="tool-btn" id="toggle-motion" aria-pressed="false" aria-label="Reduce motion" title="Reduce motion">' + still + '</button>' +
     '<button type="button" class="tool-btn" id="undo-jump" aria-label="Back to where you were" title="Back to where you were" disabled>' + undoIcon + '</button>' +
     '<button type="button" class="tool-btn" id="section-top" aria-label="Go to top of section" title="Go to top of section">' + chev + '</button>';
   document.body.appendChild(box);
   var tBtn = document.getElementById("toggle-theme"), pBtn = document.getElementById("toggle-palette");
+  var mBtn = document.getElementById("toggle-motion");
   function sync() {
     tBtn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false");
     pBtn.setAttribute("aria-pressed", root.getAttribute("data-palette") === "cvd" ? "true" : "false");
+    mBtn.setAttribute("aria-pressed", root.getAttribute("data-motion") === "reduced" ? "true" : "false");
   }
   function animate() { root.classList.add("theme-anim"); setTimeout(function () { root.classList.remove("theme-anim"); }, 400); }
   tBtn.addEventListener("click", function () {
@@ -924,6 +928,12 @@ document.addEventListener("click", function (e) {
     if (on) root.setAttribute("data-palette", "cvd"); else root.removeAttribute("data-palette");
     save("s2t-palette", on ? "cvd" : "default"); sync();
   });
+  mBtn.addEventListener("click", function () {
+    var on = root.getAttribute("data-motion") !== "reduced";
+    if (on) root.setAttribute("data-motion", "reduced"); else root.removeAttribute("data-motion");
+    save("s2t-motion", on ? "reduced" : "full"); sync();
+    try { document.dispatchEvent(new CustomEvent("s2t-motion", { detail: { reduced: on } })); } catch (e) {}
+  });
   sync();
   // Go to the top of the current section, or the previous one if already there
   document.getElementById("section-top").addEventListener("click", function () {
@@ -935,7 +945,7 @@ document.addEventListener("click", function (e) {
       var top = blocks[i].getBoundingClientRect().top + window.pageYOffset - off;
       if (top < window.pageYOffset - 40) { target = top; break; }
     }
-    window.scrollTo({ top: Math.max(0, target === null ? 0 : target), behavior: "smooth" });
+    window.scrollTo({ top: Math.max(0, target === null ? 0 : target), behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "auto" : "smooth") });
     this.blur();
   });
 })();
@@ -1013,7 +1023,7 @@ document.addEventListener("click", function (e) {
     if (d && !d.open) d.open = true;
     var h = document.querySelector(".site-header");
     var off = (h ? h.getBoundingClientRect().height : 0) + 24;
-    window.scrollTo({ top: li.getBoundingClientRect().top + window.pageYOffset - off, behavior: "smooth" });
+    window.scrollTo({ top: li.getBoundingClientRect().top + window.pageYOffset - off, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "auto" : "smooth") });
     li.classList.remove("ref-flash");
     setTimeout(function () { void li.offsetWidth; li.classList.add("ref-flash"); }, 450);
     setTimeout(function () { li.classList.remove("ref-flash"); }, 2400);
@@ -1089,7 +1099,7 @@ document.addEventListener("click", function (e) {
   btn.addEventListener("click", function () {
     if (!stack.length) return;
     var y = stack.pop();
-    window.scrollTo({ top: y, behavior: "smooth" });
+    window.scrollTo({ top: y, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "auto" : "smooth") });
     sync();
     this.blur();
   });
@@ -1119,6 +1129,7 @@ document.addEventListener("click", function (e) {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var timer = null;
   function bounce() {
+    if (document.documentElement.getAttribute("data-motion") === "reduced") return;
     logo.classList.remove("dots-bounce");
     void logo.offsetWidth;
     logo.classList.add("dots-bounce");
@@ -1183,7 +1194,14 @@ document.addEventListener("click", function (e) {
     if (Math.random() < 0.06) d += 180 + Math.random() * 220;
     return d;
   }
+  function showAll() {
+    run++; playing = false; shown = true;
+    chars.forEach(function (c) { c.classList.add("on"); });
+    caret.classList.add("done");
+  }
+  document.addEventListener("s2t-motion", function (e) { if (e.detail && e.detail.reduced) showAll(); });
   function play() {
+    if (document.documentElement.getAttribute("data-motion") === "reduced") { showAll(); return; }
     reset(); playing = true; shown = true;
     var my = run, i = 0;
     caret.classList.remove("idle");
@@ -1220,7 +1238,7 @@ document.addEventListener("click", function (e) {
   new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.isIntersecting && e.intersectionRatio >= 0.6) { if (!playing && !shown) play(); }
-      else if (!e.isIntersecting) { shown = false; reset(); }
+      else if (!e.isIntersecting && !(document.documentElement.getAttribute("data-motion") === "reduced")) { shown = false; reset(); }
     });
   }, { threshold: [0, 0.6, 1] }).observe(h);
 })();
