@@ -1595,3 +1595,4 @@ html[data-theme="dark"] #about .progress-list li.is-active::before { animation-n
 #about .progress-list li::before { width: 0.85rem; height: 0.85rem; top: 0.32rem; }
 #about .progress-list li::after { left: calc(0.425rem - 0.5px); top: 1.3rem; }
 #about .progress-list .tl-date { right: auto; left: -4.6rem; width: auto; text-align: left; top: 0.22rem; }
+#about .progress-list .tl-date { top: calc(0.32rem + 0.425rem); transform: translateY(-50%); }
