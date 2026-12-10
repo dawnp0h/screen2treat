@@ -1664,3 +1664,4 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 .contact-list a:hover .ci-icon, .contact-list a:focus-visible .ci-icon { background: var(--text); color: var(--bg); border-color: var(--text); }
 .contact-list a:hover .ci-label, .contact-list a:focus-visible .ci-label { text-decoration-color: var(--text); }
 .contact-list a:focus-visible { outline: none; }
+.contact-list .ci-label { font-size: 0.95rem; line-height: 1; }
