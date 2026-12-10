@@ -1536,3 +1536,8 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about .lab-tag { font-family: var(--sans); font-weight: 500; font-size: 0.64rem; letter-spacing: 0.14em; padding: 0.2rem 0.55rem 0.18rem 0.62rem; border-radius: 2px; line-height: 1.3; }
 /* Host tag */
 #about .lab-tag { font-size: 0.56rem; padding: 0.14rem 0.42rem 0.12rem 0.48rem; letter-spacing: 0.13em; vertical-align: 0.2em; }
+/* People within each collaborating lab */
+#about .labs .lab-person { margin-top: 0.45rem; }
+.lab-person a { color: var(--muted); text-decoration: underline; text-decoration-color: #c9c9c9; text-underline-offset: 3px; }
+.lab-person a:hover { color: var(--text); text-decoration-color: var(--text); }
+.lab-person span[aria-hidden] { margin: 0 0.35rem; color: #c9c9c9; }
