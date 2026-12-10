@@ -1547,3 +1547,5 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about ul.labs:not(.progress-list) .lab-links, #about ul.labs:not(.progress-list) .lab-person { margin-top: 0.3rem; }
 #about ul.labs:not(.progress-list) li { padding: 1.4rem 0; }
 @media (max-width: 640px) { #about ul.labs:not(.progress-list) .lab-name { font-size: 1.15rem; } }
+#about ul.labs:not(.progress-list) .lab-name { font-size: 1.12rem; }
+@media (max-width: 640px) { #about ul.labs:not(.progress-list) .lab-name { font-size: 1.05rem; } }
