@@ -1577,3 +1577,4 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about .progress-list li.is-next::after { -webkit-mask: none; mask: none; bottom: -0.3rem; }
 #about .progress-list li.is-next:last-child::after { bottom: 0; -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
 #about .progress-list li.is-next:not(:last-child) { padding-bottom: 1.8rem; }
+#about .progress-list li.is-next::before { background: #b5b5b5; box-shadow: none; }
