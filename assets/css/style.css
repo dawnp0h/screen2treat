@@ -1651,3 +1651,16 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 .social-btn[data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; right: auto; bottom: calc(100% + 10px); top: auto; transform: translate(-50%, 4px); white-space: nowrap; }
 .social-btn[data-tip]:hover::after, .social-btn[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: 0.08s; }
 .contact-note { color: var(--muted); }
+/* Contact Us: one channel per line, icon then label */
+.contact-lead { margin-bottom: 1rem; }
+.contact-list { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: 0.15rem; }
+.contact-list li { margin: 0; padding: 0; }
+.contact-list li::before { content: none; }
+.contact-list a { display: inline-flex; align-items: center; gap: 0.85rem; padding: 0.4rem 0; color: var(--text); text-decoration: none; }
+.contact-list .ci-icon { width: 36px; height: 36px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--rule); border-radius: 50%; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.contact-list .ci-icon svg { width: 17px; height: 17px; }
+.contact-list .ci-icon svg.fill { width: 15px; height: 15px; }
+.contact-list .ci-label { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.contact-list a:hover .ci-icon, .contact-list a:focus-visible .ci-icon { background: var(--text); color: var(--bg); border-color: var(--text); }
+.contact-list a:hover .ci-label, .contact-list a:focus-visible .ci-label { text-decoration-color: var(--text); }
+.contact-list a:focus-visible { outline: none; }
