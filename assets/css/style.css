@@ -1555,26 +1555,32 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about .progress-list li:last-child { border: 0; padding-bottom: 2.6rem; }
 #about .progress-list li::before { content: ""; position: absolute; left: 0; top: 0.42rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--text); z-index: 1; }
 #about .progress-list li::after { content: ""; position: absolute; left: calc(0.3rem - 0.5px); top: 1.15rem; bottom: -0.3rem; width: 1px; background: var(--rule); }
-#about .progress-list li.is-current::before { animation: progressPulse 1.3s ease-out infinite; }
-#about .progress-list li.is-current::after { background: repeating-linear-gradient(to bottom, #b5b5b5 0 4px, transparent 4px 8px); }
-#about .progress-list li.is-next::before { background: var(--bg); box-shadow: inset 0 0 0 1.5px #b5b5b5; }
-#about .progress-list li.is-next::after { bottom: 0; background: repeating-linear-gradient(to bottom, #b5b5b5 0 4px, transparent 4px 8px); -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
-#about .progress-list li.is-next .lab-name { color: var(--muted); }
+#about .progress-list li.is-done::before { animation: progressPulse 1.3s ease-out infinite; }
+#about .progress-list li.is-done::after { background: repeating-linear-gradient(to bottom, #b5b5b5 0 4px, transparent 4px 8px); }
+#about .progress-list li.is-active::before { background: var(--bg); box-shadow: inset 0 0 0 1.5px #b5b5b5; }
+#about .progress-list li.is-active::after { bottom: 0; background: repeating-linear-gradient(to bottom, #b5b5b5 0 4px, transparent 4px 8px); -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
+#about .progress-list li.is-active .lab-name { color: var(--muted); }
 @keyframes progressPulse {
   0%   { box-shadow: 0 0 0 0 rgba(20, 20, 20, 0.35); }
   70%  { box-shadow: 0 0 0 0.6rem rgba(20, 20, 20, 0); }
   100% { box-shadow: 0 0 0 0 rgba(20, 20, 20, 0); }
 }
-[data-theme="dark"] #about .progress-list li.is-current::before { animation-name: progressPulseDark; }
+[data-theme="dark"] #about .progress-list li.is-done::before { animation-name: progressPulseDark; }
 @keyframes progressPulseDark {
   0%   { box-shadow: 0 0 0 0 rgba(236, 236, 236, 0.35); }
   70%  { box-shadow: 0 0 0 0.6rem rgba(236, 236, 236, 0); }
   100% { box-shadow: 0 0 0 0 rgba(236, 236, 236, 0); }
 }
-@media (prefers-reduced-motion: reduce) { #about .progress-list li.is-current::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #about .progress-list li.is-done::before { animation: none; } }
 #about .progress-list .lab-links { margin-top: 0.45rem; }
 /* Timeline: upcoming steps */
-#about .progress-list li.is-next::after { -webkit-mask: none; mask: none; bottom: -0.3rem; }
-#about .progress-list li.is-next:last-child::after { bottom: 0; -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
-#about .progress-list li.is-next:not(:last-child) { padding-bottom: 1.8rem; }
-#about .progress-list li.is-next::before { background: #b5b5b5; box-shadow: none; }
+#about .progress-list li.is-active::after { -webkit-mask: none; mask: none; bottom: -0.3rem; }
+#about .progress-list li.is-active:last-child::after { bottom: 0; -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
+#about .progress-list li.is-active:not(:last-child) { padding-bottom: 1.8rem; }
+#about .progress-list li.is-active::before { background: #b5b5b5; box-shadow: none; }
+/* Timeline states: grey is done, black is in progress */
+#about .progress-list li.is-done::before { background: #b5b5b5; box-shadow: none; animation: none; }
+#about .progress-list li.is-active::before { background: var(--text); box-shadow: none; animation: progressPulse 1.3s ease-out infinite; }
+html[data-theme="dark"] #about .progress-list li.is-active::before { animation-name: progressPulseDark; }
+#about .progress-list li.is-active .lab-name { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { #about .progress-list li.is-active::before { animation: none; } }
