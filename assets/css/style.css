@@ -1604,3 +1604,4 @@ html[data-theme="dark"] #about .progress-list li.is-active::before { animation-n
 #about .progress-list, #about .progress-list:not(x) { margin-left: 3.7rem; margin-top: 1.9rem; }
 @media (min-width: 900px) { #about .progress-list { margin-left: 3.7rem; } }
 #about .progress-list .tl-date { left: -3.7rem; }
+#about .progress-list .tl-date { top: 0.07rem; transform: none; }
