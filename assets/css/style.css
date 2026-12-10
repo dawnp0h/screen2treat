@@ -1584,3 +1584,7 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 html[data-theme="dark"] #about .progress-list li.is-active::before { animation-name: progressPulseDark; }
 #about .progress-list li.is-active .lab-name { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { #about .progress-list li.is-active::before { animation: none; } }
+/* Timeline dates, to the left of each node */
+#about .progress-list { margin-left: 4.4rem; }
+#about .progress-list .tl-date { position: absolute; right: calc(100% + 0.9rem); top: 0.18rem; width: 4rem; text-align: right; font-family: var(--sans); font-size: 0.72rem; line-height: 1.35; letter-spacing: 0.02em; color: var(--muted); white-space: nowrap; }
+@media (min-width: 900px) { #about .progress-list { margin-left: 0.2rem; } }
