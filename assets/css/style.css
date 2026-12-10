@@ -1534,17 +1534,5 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about .lab-tag { display: inline-block; gap: 0; padding: 0.15rem 0.5rem; margin-left: 0.6rem; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em; color: var(--bg); background: var(--text); border: 0; border-radius: 3px; vertical-align: 0.15em; }
 #about .lab-tag::before { content: none; }
 #about .lab-tag { font-family: var(--sans); font-weight: 500; font-size: 0.64rem; letter-spacing: 0.14em; padding: 0.2rem 0.55rem 0.18rem 0.62rem; border-radius: 2px; line-height: 1.3; }
-/* Host tag stamp */
-#about .lab-tag { transform-origin: 50% 60%; transform: none; font-size: 0.56rem; padding: 0.14rem 0.42rem 0.12rem 0.48rem; letter-spacing: 0.13em; vertical-align: 0.2em; }
-#about .lab-tag.stamp-wait { opacity: 0; }
-#about .lab-tag.stamp-in { animation: hostStamp 0.125s cubic-bezier(0.3, 0, 0.2, 1) both; }
-@keyframes hostStamp {
-  0%   { opacity: 0; transform: scale(2.4); filter: blur(1.5px); }
-  55%  { opacity: 1; transform: scale(0.92); filter: blur(0); }
-  72%  { transform: scale(1.04); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #about .lab-tag.stamp-wait { opacity: 1; }
-  #about .lab-tag.stamp-in { animation: none; }
-}
+/* Host tag */
+#about .lab-tag { font-size: 0.56rem; padding: 0.14rem 0.42rem 0.12rem 0.48rem; letter-spacing: 0.13em; vertical-align: 0.2em; }

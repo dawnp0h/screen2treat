@@ -1231,21 +1231,3 @@ document.addEventListener("click", function (e) {
   var n = document.querySelectorAll(".ref-list > li").length;
   if (sum && n) sum.textContent = "Reference List (" + n + ")";
 })();
-
-// ---------- Host tag stamp, replayed each time the tag comes into view ----------
-(function () {
-  var tag = document.querySelector("#about .lab-tag");
-  if (!tag || !("IntersectionObserver" in window)) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  tag.classList.add("stamp-wait");
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        setTimeout(function () { tag.classList.remove("stamp-wait"); tag.classList.add("stamp-in"); }, 90);
-      } else {
-        tag.classList.remove("stamp-in"); tag.classList.add("stamp-wait");
-      }
-    });
-  }, { threshold: 0.1 });
-  io.observe(tag);
-})();
