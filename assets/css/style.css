@@ -1588,3 +1588,10 @@ html[data-theme="dark"] #about .progress-list li.is-active::before { animation-n
 #about .progress-list { margin-left: 4.4rem; }
 #about .progress-list .tl-date { position: absolute; right: calc(100% + 0.9rem); top: 0.18rem; width: 4rem; text-align: right; font-family: var(--sans); font-size: 0.72rem; line-height: 1.35; letter-spacing: 0.02em; color: var(--muted); white-space: nowrap; }
 @media (min-width: 900px) { #about .progress-list { margin-left: 0.2rem; } }
+/* Timeline: larger nodes; date column aligned with the section heading */
+#about .progress-list, #about .progress-list:not(x) { margin-left: 4.6rem; }
+@media (min-width: 900px) { #about .progress-list { margin-left: 4.6rem; } }
+#about .progress-list li { padding-left: 2.2rem; }
+#about .progress-list li::before { width: 0.85rem; height: 0.85rem; top: 0.32rem; }
+#about .progress-list li::after { left: calc(0.425rem - 0.5px); top: 1.3rem; }
+#about .progress-list .tl-date { right: auto; left: -4.6rem; width: auto; text-align: left; top: 0.22rem; }
