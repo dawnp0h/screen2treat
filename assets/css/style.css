@@ -1619,3 +1619,14 @@ html[data-theme="dark"] #about .progress-list li.is-active::before { animation-n
 #about .progress-list.is-folded li.is-done { padding-bottom: 1.6rem; }
 .tl-more { appearance: none; background: none; border: 0; padding: 0; font: inherit; font-family: var(--sans); font-size: 0.78rem; color: var(--muted); text-decoration: underline; text-decoration-color: #c9c9c9; text-underline-offset: 3px; cursor: pointer; }
 .tl-more:hover, .tl-more:focus-visible { color: var(--text); text-decoration-color: var(--text); }
+/* Project Progress: translucent preview of the next milestone while folded */
+#about .progress-list.is-folded li.is-done { padding-bottom: 2.4rem; }
+#about .progress-list.is-folded li.is-done::after { bottom: -0.3rem; -webkit-mask: none; mask: none; }
+#about .progress-list.is-folded li.is-done + li.is-active { display: block; max-height: 3.4rem; overflow: hidden; padding-bottom: 0; opacity: 0.6; pointer-events: none; -webkit-mask: linear-gradient(to bottom, #000 25%, transparent 100%); mask: linear-gradient(to bottom, #000 25%, transparent 100%); }
+#about .progress-list.is-folded li.is-done + li.is-active::before { animation: none; }
+#about .progress-list li.tl-toggle { padding-top: 0.9rem; }
+/* "See more" as a quiet pill button, matching the round tool buttons */
+.tl-more { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.95rem 0.45rem 1.05rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--text); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1.2; transition: border-color 0.2s ease; }
+.tl-more::after { content: ""; width: 0.38rem; height: 0.38rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.12rem) rotate(45deg); transition: transform 0.2s ease; }
+.tl-more[aria-expanded="true"]::after { transform: translateY(0.1rem) rotate(-135deg); }
+.tl-more:hover, .tl-more:focus-visible { color: var(--text); border-color: var(--text); outline: none; text-decoration: none; }
