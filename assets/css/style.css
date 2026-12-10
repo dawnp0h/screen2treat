@@ -1596,3 +1596,11 @@ html[data-theme="dark"] #about .progress-list li.is-active::before { animation-n
 #about .progress-list li::after { left: calc(0.425rem - 0.5px); top: 1.3rem; }
 #about .progress-list .tl-date { right: auto; left: -4.6rem; width: auto; text-align: left; top: 0.22rem; }
 #about .progress-list .tl-date { top: calc(0.32rem + 0.425rem); transform: translateY(-50%); }
+/* Timeline: node centred on the cap height of each heading's first line */
+#about .progress-list li::before { top: calc(0.5875rem - 0.425rem); }
+#about .progress-list li::after { top: calc(0.5875rem + 0.425rem); }
+#about .progress-list .tl-date { top: 0.5875rem; }
+/* Timeline: node nearer the date; more room below the heading */
+#about .progress-list, #about .progress-list:not(x) { margin-left: 3.7rem; margin-top: 1.9rem; }
+@media (min-width: 900px) { #about .progress-list { margin-left: 3.7rem; } }
+#about .progress-list .tl-date { left: -3.7rem; }
