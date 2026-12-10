@@ -1555,7 +1555,7 @@ div.chat .bubble:last-child::after { content: ""; position: absolute; right: -0.
 #about .progress-list li:last-child { border: 0; padding-bottom: 2.6rem; }
 #about .progress-list li::before { content: ""; position: absolute; left: 0; top: 0.42rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--text); z-index: 1; }
 #about .progress-list li::after { content: ""; position: absolute; left: calc(0.3rem - 0.5px); top: 1.15rem; bottom: -0.3rem; width: 1px; background: var(--rule); }
-#about .progress-list li.is-current::before { animation: progressPulse 2.6s ease-out infinite; }
+#about .progress-list li.is-current::before { animation: progressPulse 0.26s ease-out infinite; }
 #about .progress-list li.is-current::after { background: repeating-linear-gradient(to bottom, #b5b5b5 0 4px, transparent 4px 8px); }
 #about .progress-list li.is-next::before { background: var(--bg); box-shadow: inset 0 0 0 1.5px #b5b5b5; }
 #about .progress-list li.is-next::after { bottom: 0; background: repeating-linear-gradient(to bottom, #b5b5b5 0 4px, transparent 4px 8px); -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
