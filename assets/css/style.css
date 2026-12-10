@@ -1606,3 +1606,5 @@ html[data-theme="dark"] #about .progress-list li.is-active::before { animation-n
 #about .progress-list .tl-date { left: -3.7rem; }
 #about .progress-list .tl-date { top: 0.07rem; transform: none; }
 #about .progress-list .tl-date { width: max-content; text-align: center; }
+#about .progress-list .tl-date { line-height: 1.12; }
+#about .progress-list .tl-date { top: 0.135rem; }
