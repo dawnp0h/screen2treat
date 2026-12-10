@@ -1608,3 +1608,4 @@ html[data-theme="dark"] #about .progress-list li.is-active::before { animation-n
 #about .progress-list .tl-date { width: max-content; text-align: center; }
 #about .progress-list .tl-date { line-height: 1.12; }
 #about .progress-list .tl-date { top: 0.135rem; }
+#about .labs + #project-progress, #about #project-progress { margin-top: 3.5rem; }
