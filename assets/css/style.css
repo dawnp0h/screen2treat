@@ -1773,4 +1773,7 @@ details.sec-drop > summary h2 { font-size: 1.4375rem; }
 html[data-motion="reduced"] .site-header .head-logo { transition: none; }
 /* Menu: dividing lines after About and after Evidence */
 .site-nav li.nav-rule { align-self: stretch; border-bottom: 1px solid var(--rule); margin-bottom: 0.35rem; padding-bottom: 0.35rem; }
-@media (min-width: 721px) { .site-nav > ul > li.nav-rule { margin-left: -1rem; margin-right: -1rem; padding-left: 1rem; padding-right: 1rem; } }
+@media (min-width: 721px) {
+  .site-nav .nav-logo { position: relative; border-top-color: transparent !important; }
+  .site-nav .nav-logo::before { content: ""; position: absolute; top: -1px; left: 1rem; right: 1rem; border-top: 1px solid var(--rule); }
+}
