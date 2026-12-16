@@ -1771,3 +1771,6 @@ details.sec-drop > summary h2 { font-size: 1.4375rem; }
 .site-header .head-logo { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; padding-bottom: 2px; transition: background-size 0.25s ease; }
 .site-header .head-logo:hover, .site-header .head-logo:focus-visible { background-size: 100% 1px; }
 html[data-motion="reduced"] .site-header .head-logo { transition: none; }
+/* Menu: dividing lines after About and after Evidence */
+.site-nav li.nav-rule { align-self: stretch; border-bottom: 1px solid var(--rule); margin-bottom: 0.35rem; padding-bottom: 0.35rem; }
+@media (min-width: 721px) { .site-nav > ul > li.nav-rule { margin-left: -1rem; margin-right: -1rem; padding-left: 1rem; padding-right: 1rem; } }

@@ -5,12 +5,12 @@
   var SITE_NAME = "Screen to Treat";
 
   var NAV = [
-    { href: "#about", label: "About" },
+    { href: "#about", label: "About", rule: true },
     { href: "#the-case", label: "The case" },
     { href: "#objections", label: "Common objections" },
     { href: "#path", label: "WHO 90-70-90" },
     { href: "#response", label: "Screen to Treat Pathway" },
-    { href: "#evidence", label: "Latest evidence" },
+    { href: "#evidence", label: "Latest evidence", rule: true },
     { href: "#get-involved", label: "Get involved" },
     { href: "#contact", label: "Contact" },
     { href: "#references", label: "References", menu: false },
@@ -32,7 +32,7 @@
   var headerSlot = document.querySelector('[data-include="header"]');
   if (headerSlot) {
     var links = NAV.filter(function (item) { return item.menu !== false; }).map(function (item) {
-      return '<li><a href="' + item.href + '">' + item.label + "</a></li>";
+      return '<li' + (item.rule ? ' class="nav-rule"' : "") + '><a href="' + item.href + '">' + item.label + "</a></li>";
     }).join("");
 
     headerSlot.outerHTML =
@@ -1543,13 +1543,13 @@ document.addEventListener("click", function (e) {
 })();
 document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("mouseleave", function () { p.classList.remove("is-hover"); }); });
 
-// ---------- Landing statement: second line sized to the width of the first ----------
+// ---------- Landing statement: both lines share one size, set so the second line fits on one line ----------
 (function () {
   var h = document.querySelector(".statement");
   var top = h && h.querySelector("span:not(.quiet)"), q = h && h.querySelector(".quiet");
   if (!top || !q) return;
   function fit() {
-    q.style.fontSize = ""; q.style.whiteSpace = "";
+    q.style.fontSize = top.style.fontSize = ""; q.style.whiteSpace = "";
     var c = h.clientWidth;
     top.style.whiteSpace = q.style.whiteSpace = "nowrap";
     top.style.width = q.style.width = "max-content";
@@ -1557,7 +1557,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     top.style.whiteSpace = top.style.width = q.style.width = "";
     if (!w1 || !w2) return;
     var size = parseFloat(getComputedStyle(q).fontSize) * Math.min(w1, c) / w2;
-    q.style.fontSize = (Math.floor(size * 10) / 10) + "px";
+    q.style.fontSize = top.style.fontSize = (Math.floor(size * 10) / 10) + "px";
   }
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
