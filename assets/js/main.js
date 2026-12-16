@@ -1278,10 +1278,11 @@ document.addEventListener("click", function (e) {
     var p = document.getElementById(b.getAttribute("aria-controls"));
     var li = b.closest("li");
     if (!p || !li) return;
-    var room = li.getBoundingClientRect().left - 40;
+    var r = li.getBoundingClientRect(), z = (r.width && li.offsetWidth) ? r.width / li.offsetWidth : 1;
+    var room = r.left / z - 40;
     p.classList.remove("at-left", "as-sheet", "as-inline");
     p.style.width = "";
-    if (room >= 240) {
+    if (room >= 200) {
       if (p.previousElementSibling !== b) b.insertAdjacentElement("afterend", p);
       p.classList.add("at-left"); p.style.width = Math.min(room, 380) + "px";
     } else {
@@ -1291,7 +1292,8 @@ document.addEventListener("click", function (e) {
     }
   }
   nums.forEach(function (b) {
-    b.addEventListener("mouseenter", function () { place(b); });
+    b.addEventListener("mouseenter", function () { place(b); var p = document.getElementById(b.getAttribute("aria-controls")); if (p) p.classList.add("is-hover"); });
+    b.addEventListener("mouseleave", function () { var p = document.getElementById(b.getAttribute("aria-controls")); if (p) setTimeout(function () { if (!p.matches(":hover")) p.classList.remove("is-hover"); }, 120); });
     b.addEventListener("focus", function () { place(b); });
   });
   window.addEventListener("resize", function () { nums.forEach(function (b) { if (b.getAttribute("aria-expanded") === "true") place(b); }); });
@@ -1332,3 +1334,4 @@ document.addEventListener("click", function (e) {
     d.addEventListener("toggle", function () { if (!d.open) d.open = true; });
   });
 })();
+document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("mouseleave", function () { p.classList.remove("is-hover"); }); });

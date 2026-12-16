@@ -1746,3 +1746,6 @@ details.model-drop .ground-body > .flow:first-child { margin-top: 3.25rem !impor
 details.model-drop .flow + .fig-sub { margin-bottom: 3.5rem !important; }
 #response details.model-drop .ground-body > .flow:first-child { margin-top: 3.25rem !important; }
 #response details.model-drop .flow + .fig-sub { margin-bottom: 3.5rem !important; }
+/* Whole page at 110% on larger screens */
+@media (min-width: 900px) { html { zoom: 1.1; } }
+.tl-pop.is-hover { display: block; }
