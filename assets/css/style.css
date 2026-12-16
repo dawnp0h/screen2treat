@@ -1732,3 +1732,5 @@ details.gl-drop > summary .ground-lead { font-size: 1.0625rem; }
 .flow-step { align-items: center; justify-content: center; text-align: center; padding: 0.6rem 0.9rem; }
 .flow-step:not(:last-child), .flow-step:not(:last-child) small { color: #fff; }
 .flow-step small { margin-top: 0.2rem; }
+/* Darker grey so white text meets the 4.5:1 contrast guideline */
+.flow-step:not(:last-child) { background: #767676; border-color: #767676; }
