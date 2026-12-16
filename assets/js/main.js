@@ -1300,3 +1300,13 @@ document.addEventListener("click", function (e) {
     });
   });
 })();
+
+// ---------- Pathway overview stays open ----------
+(function () {
+  document.querySelectorAll("details.is-static").forEach(function (d) {
+    d.open = true;
+    var s = d.querySelector(":scope > summary");
+    if (s) { s.setAttribute("tabindex", "-1"); s.addEventListener("click", function (e) { if (!e.target.closest("a")) e.preventDefault(); }); }
+    d.addEventListener("toggle", function () { if (!d.open) d.open = true; });
+  });
+})();

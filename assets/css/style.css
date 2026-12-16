@@ -1690,3 +1690,6 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 .timeline.tl-folded::after { display: none; }
 .timeline.tl-folded::before { bottom: 0; -webkit-mask: linear-gradient(to bottom, #000 80%, transparent); mask: linear-gradient(to bottom, #000 80%, transparent); }
 .tl-fold-toggle { margin: 0.9rem 0 1.6rem 3rem; }
+/* Pathway overview: always displayed, not a drop-down */
+details.pathway-drop.is-static > summary { cursor: default; }
+details.pathway-drop.is-static > summary .ground-toggle { display: none; }
