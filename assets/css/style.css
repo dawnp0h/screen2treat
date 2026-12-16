@@ -1796,3 +1796,9 @@ html[data-motion="reduced"].js h1.chat .bubble, html[data-motion="reduced"] .js 
 html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat-seen { opacity: 1 !important; transition: none !important; }
 #path .path-intro { margin-bottom: 2.5rem; }
 #path .goal-h + .goal-chart { margin-top: 2.25rem !important; } #path .tl-heading + .target-row { margin-top: 1.5rem; }
+/* Menu: more room around the dividing lines */
+.site-nav li.nav-rule { margin-bottom: 0.9rem; padding-bottom: 0.9rem; }
+@media (min-width: 721px) {
+  .site-nav > ul { padding-bottom: 1.15rem; }
+  .site-nav .nav-logo { padding-top: 1.15rem; }
+}
