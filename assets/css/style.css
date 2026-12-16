@@ -1802,3 +1802,8 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
   .site-nav > ul { padding-bottom: 1.15rem; }
   .site-nav .nav-logo { padding-top: 1.15rem; }
 }
+.site-nav li.nav-rule { margin-bottom: 1.3rem; padding-bottom: 1.3rem; }
+@media (min-width: 721px) {
+  .site-nav > ul { padding-bottom: 1.55rem; }
+  .site-nav .nav-logo { padding-top: 1.55rem; }
+}
