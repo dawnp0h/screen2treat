@@ -107,7 +107,7 @@
   }
 
   // ---------- Smooth, eased scrolling to sections ----------
-  var reduceMotion = document.documentElement.getAttribute("data-motion") === "reduced";
+  function reduceMotionOn() { return document.documentElement.getAttribute("data-motion") === "reduced"; }
   function easeInOutCubic(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function headerOffset() {
     var h = document.querySelector(".site-header");
@@ -118,8 +118,8 @@
     var end = target.getBoundingClientRect().top + start - headerOffset();
     if (target.id === "home") end = 0;
     var distance = end - start;
-    if (reduceMotion || Math.abs(distance) < 2) {
-      window.scrollTo(0, end);
+    if (reduceMotionOn() || Math.abs(distance) < 2) {
+      window.scrollTo({ top: end, left: 0, behavior: "instant" });
     } else {
       var duration = Math.min(1100, Math.max(450, Math.abs(distance) * 0.25));
       var t0 = null;
@@ -917,7 +917,7 @@
     var h = document.querySelector(".site-header");
     var y = target.getBoundingClientRect().top + window.pageYOffset - (h ? h.getBoundingClientRect().height : 0) - 24;
     var reduce = document.documentElement.getAttribute("data-motion") === "reduced";
-    window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    window.scrollTo({ top: y, behavior: reduce ? "instant" : "smooth" });
     setTimeout(function () {
       if (popBtn && popBtn.getAttribute("aria-expanded") !== "true") popBtn.click();
       el.classList.remove("search-flash"); void el.offsetWidth; el.classList.add("search-flash");
@@ -978,7 +978,7 @@ document.addEventListener("click", function (e) {
   window.addEventListener("scroll", set, { passive: true });
   set();
   b.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "auto" : "smooth") });
+    window.scrollTo({ top: 0, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "instant" : "smooth") });
     b.blur();
   });
 })();
@@ -1145,7 +1145,7 @@ document.addEventListener("click", function (e) {
       var top = blocks[i].getBoundingClientRect().top + window.pageYOffset - off;
       if (top < window.pageYOffset - 40) { target = top; break; }
     }
-    window.scrollTo({ top: Math.max(0, target === null ? 0 : target), behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "auto" : "smooth") });
+    window.scrollTo({ top: Math.max(0, target === null ? 0 : target), behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "instant" : "smooth") });
     this.blur();
   });
 })();
@@ -1230,7 +1230,7 @@ document.addEventListener("click", function (e) {
     if (d && !d.open) d.open = true;
     var h = document.querySelector(".site-header");
     var off = (h ? h.getBoundingClientRect().height : 0) + 24;
-    window.scrollTo({ top: li.getBoundingClientRect().top + window.pageYOffset - off, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "auto" : "smooth") });
+    window.scrollTo({ top: li.getBoundingClientRect().top + window.pageYOffset - off, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "instant" : "smooth") });
     li.classList.remove("ref-flash");
     setTimeout(function () { void li.offsetWidth; li.classList.add("ref-flash"); }, 450);
     setTimeout(function () { li.classList.remove("ref-flash"); }, 2400);
@@ -1306,7 +1306,7 @@ document.addEventListener("click", function (e) {
   btn.addEventListener("click", function () {
     if (!stack.length) return;
     var y = stack.pop();
-    window.scrollTo({ top: y, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "auto" : "smooth") });
+    window.scrollTo({ top: y, behavior: (document.documentElement.getAttribute("data-motion") === "reduced" ? "instant" : "smooth") });
     sync();
     this.blur();
   });
