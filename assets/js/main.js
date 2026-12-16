@@ -1169,7 +1169,7 @@ document.addEventListener("click", function (e) {
       if (link.querySelector(".nav-time")) return;
       var t = document.createElement("span");
       t.className = "nav-time";
-      t.textContent = " · " + p.textContent;
+      t.textContent = " · " + mins + "-minute";
       link.appendChild(t);
     });
   });
