@@ -1777,3 +1777,9 @@ html[data-motion="reduced"] .site-header .head-logo { transition: none; }
   .site-nav .nav-logo { position: relative; border-top-color: transparent !important; }
   .site-nav .nav-logo::before { content: ""; position: absolute; top: -1px; left: 1rem; right: 1rem; border-top: 1px solid var(--rule); }
 }
+/* Menu: more room above and below the dividing lines */
+.site-nav li.nav-rule { margin-bottom: 0.6rem; padding-bottom: 0.6rem; }
+@media (min-width: 721px) {
+  .site-nav > ul { padding-bottom: 0.85rem; }
+  .site-nav .nav-logo { padding-top: 0.85rem; }
+}
