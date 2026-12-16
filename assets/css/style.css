@@ -1728,3 +1728,7 @@ details.gl-drop > summary .ground-lead { font-size: 1.0625rem; }
 .flow-arrow::before { content: none; }
 .flow-step:not(:last-child) { background: #b5b5b5; border-color: #b5b5b5; color: #141414; }
 .flow-step:not(:last-child) small { color: #3a3a3a; }
+/* Model flow boxes: text centred both ways, even margins, white text */
+.flow-step { align-items: center; justify-content: center; text-align: center; padding: 0.6rem 0.9rem; }
+.flow-step:not(:last-child), .flow-step:not(:last-child) small { color: #fff; }
+.flow-step small { margin-top: 0.2rem; }
