@@ -1734,14 +1734,3 @@ details.gl-drop > summary .ground-lead { font-size: 1.0625rem; }
 .flow-step small { margin-top: 0.2rem; }
 /* Darker grey so white text meets the 4.5:1 contrast guideline */
 .flow-step:not(:last-child) { background: #767676; border-color: #767676; }
-/* Logo: a line joins the second dot to the last */
-.logo-dots { position: relative; }
-.logo-dots i:nth-child(3) { margin-left: 0.62em; }
-.logo-dots::before { content: ""; position: absolute; left: 1.5em; top: 50%; width: 0.9em; height: max(1px, 0.09em); transform: translateY(-50%); background: #b5b5b5; border-radius: 1px; }
-@keyframes logoLineIn { from { opacity: 0; transform: translateY(-50%) scaleX(0); } to { opacity: 1; transform: translateY(-50%) scaleX(1); } }
-.head-logo .logo-dots::before { opacity: 0; transform-origin: left center; animation: logoLineIn 0.4s ease 1.2s forwards; }
-.head-logo.dots-ready .logo-dots::before, .head-logo.dots-bounce .logo-dots::before { opacity: 1; animation: none; transform: translateY(-50%); }
-@media (prefers-reduced-motion: reduce) { .head-logo .logo-dots::before { opacity: 1; animation: none; } }
-/* Logo line sits within the original gap: no extra length */
-.logo-dots i:nth-child(3) { margin-left: 0; }
-.logo-dots::before { left: 1.5em; width: 0.28em; }
