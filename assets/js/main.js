@@ -965,6 +965,13 @@ document.addEventListener("click", function (e) {
     p.className = "read-time";
     p.textContent = mins + "-minute read";
     eyebrow.insertAdjacentElement("afterend", p);
+    document.querySelectorAll('.site-nav a[href="#' + block.id + '"]').forEach(function (link) {
+      if (link.querySelector(".nav-time")) return;
+      var t = document.createElement("span");
+      t.className = "nav-time";
+      t.textContent = " · " + p.textContent;
+      link.appendChild(t);
+    });
   });
 })();
 

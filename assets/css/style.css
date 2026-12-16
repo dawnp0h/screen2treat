@@ -1751,3 +1751,5 @@ details.model-drop .flow + .fig-sub { margin-bottom: 3.5rem !important; }
 .tl-pop.is-hover { display: block; }
 /* Section question drop-downs: one size, each on one line (matches the commitment drop-downs) */
 details.sec-drop > summary h2 { font-size: 1.4375rem; }
+/* Reading time beside section names in the menu */
+.site-nav .nav-time { color: var(--muted); font-weight: 400; white-space: nowrap; }
