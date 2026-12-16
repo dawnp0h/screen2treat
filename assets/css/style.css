@@ -1783,3 +1783,7 @@ html[data-motion="reduced"] .site-header .head-logo { transition: none; }
   .site-nav > ul { padding-bottom: 0.85rem; }
   .site-nav .nav-logo { padding-top: 0.85rem; }
 }
+/* Landing links: smaller */
+#home .cta { font-size: 0.85rem; }
+#home .cta a { margin-bottom: 0.75rem; }
+#home .cta a, #home .cta .cta-about { display: table; margin-bottom: 0.75rem; }
