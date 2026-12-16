@@ -1788,3 +1788,4 @@ html[data-motion="reduced"] .site-header .head-logo { transition: none; }
 #home .cta a { margin-bottom: 0.75rem; }
 #home .cta a, #home .cta .cta-about { display: table; margin-bottom: 0.75rem; }
 #home .cta { font-size: 0.78rem; } #home .cta a, #home .cta .cta-about { margin-bottom: 0.65rem; }
+#home .cta .cta-about { font-size: 0.9rem; }
