@@ -605,23 +605,85 @@
   });
 })();
 
-/* Site search under Find: searches only the text of this website */
+/* Site search under Find: searches all text on this website, with typo tolerance */
 (function () {
   var wrap = document.querySelector(".nav-wrap");
   var input = document.getElementById("site-search");
   var box = document.getElementById("search-results");
   if (!wrap || !input || !box) return;
 
-  var index = null;
+  var LIMIT = 8;
+  var index = null, vocab = null, vocabList = null;
   function clean(t) { return (t || "").replace(/\s+/g, " ").trim(); }
+
+  // Character-by-character normalisation, so positions in the normalised text match the original
+  function norm(t) {
+    var out = "";
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i], d = c.normalize ? c.normalize("NFD")[0] : c;
+      d = d.toLowerCase();
+      if (d.length !== 1) d = c;
+      if (/[‐-―\-\/]/.test(d)) d = " ";
+      else if (/[‘’ʼ`]/.test(d)) d = "'";
+      else if (/[“”]/.test(d)) d = '"';
+      out += d;
+    }
+    return out;
+  }
+
+  // Abbreviations and alternative names that appear on the site
+  var SYN = {
+    "hpv": ["human papillomavirus", "papillomavirus"],
+    "human papillomavirus": ["hpv"],
+    "papillomavirus": ["hpv"], "papilloma": ["hpv"], "papilloma virus": ["hpv"], "pap test": ["papanicolaou"],
+    "cancer of the cervix": ["cervical cancer"], "precancerous lesions": ["pre cancerous lesions"],
+    "who": ["world health organization", "world health assembly"],
+    "pap": ["papanicolaou", "cytology"],
+    "pap smear": ["papanicolaou", "cytology"],
+    "smear": ["cytology", "papanicolaou"],
+    "via": ["visual inspection with acetic acid"],
+    "leep": ["large loop excision"], "lletz": ["large loop excision"],
+    "cin": ["pre cancerous", "precancer"],
+    "precancer": ["pre cancerous"], "precancerous": ["pre cancerous"],
+    "gbv": ["gender based violence"],
+    "mgh": ["massachusetts general hospital"],
+    "lmic": ["low and middle income", "low income"], "lmics": ["low and middle income", "low income"],
+    "hiv": ["human immunodeficiency virus"],
+    "cervix": ["cervical"],
+    "vaccine": ["vaccination"], "vaccines": ["vaccination"], "jab": ["vaccination"],
+    "radiation": ["radiotherapy"], "chemo": ["chemotherapy"],
+    "surgery": ["surgical"], "biopsy": ["biopsies"],
+    "self test": ["self sampling", "self collected"], "self sample": ["self sampling"],
+    "elimination": ["eliminate", "eliminating"],
+    "90 70 90": ["90 70 90"], "907090": ["90 70 90"]
+  };
+  // American to British spellings used on this site
+  var SPELL = [[/gynecolog/g, "gynaecolog"], [/behavior/g, "behaviour"], [/\bprogram\b/g, "programme"], [/\bprograms\b/g, "programmes"],
+    [/organiz/g, "organis"], [/recogniz/g, "recognis"], [/anesthe/g, "anaesthe"], [/\bcenter/g, "centre"], [/hemorrh/g, "haemorrh"],
+    [/\bcolor/g, "colour"], [/favor/g, "favour"], [/\bpediatric/g, "paediatric"], [/estrogen/g, "oestrogen"], [/\bfetal/g, "foetal"]];
+  // Spellings the site itself uses in proper names, kept as alternatives
+  function variants(w) {
+    var v = [w];
+    SPELL.forEach(function (p) { var x = w.replace(p[0], p[1]); if (v.indexOf(x) < 0) v.push(x); });
+    if (w.length > 4 && /ies$/.test(w)) v.push(w.slice(0, -3) + "y");
+    else if (w.length > 4 && /es$/.test(w)) v.push(w.slice(0, -2));
+    if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) v.push(w.slice(0, -1));
+    (SYN[w] || []).forEach(function (s) { if (v.indexOf(s) < 0) v.push(s); });
+    return v;
+  }
+
   function sectionTitle(el) {
     var block = el.closest(".page-block");
     var label = block && block.querySelector(".eyebrow");
     return label ? clean(label.textContent) : "";
   }
   function headingFor(el) {
+    var pop = el.closest(".tl-pop");
+    if (pop) { var pt = pop.querySelector(".tl-pop-title"); if (pt) return clean(pt.textContent); }
     var g = el.closest("details.ground");
     if (g) { var h = g.querySelector("summary h2, summary h3"); if (h) return clean(h.textContent); }
+    var li = el.closest(".timeline > li");
+    if (li) { var t = li.querySelector(".tl-title"); if (t && t !== el) return clean(t.textContent); }
     var node = el;
     while (node && node !== document.body) {
       var prev = node.previousElementSibling;
@@ -636,38 +698,53 @@
     }
     return "";
   }
+  var BREAK = ".tl-who, .lab-home, .lab-tag, .lab-name, .fig-num, .tl-title, .tl-text, .tl-pop-title, p, li, div, h1, h2, h3, h4, h5, summary, td, th, dt, dd, figcaption";
+  function textOf(el) {
+    var out = "", last = null, w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentElement, b = p && p.closest(BREAK);
+      if (b && !el.contains(b)) b = el;
+      if (last !== null && b !== last) out += " ";
+      out += n.nodeValue; last = b;
+    }
+    return out;
+  }
   function build() {
-    index = [];
+    index = []; vocab = {};
     var seen = [];
-    var sel = "h1, h2, h3, h4, h5, p, li, figcaption, summary, blockquote, td, th, dt, dd, .stat-label";
-    var skip = ".search-results, form, .visually-hidden, .read-time, [aria-hidden='true'], script, style, noscript";
-    function add(el, text) {
+    var sel = "h1, h2, h3, h4, h5, p, li, figcaption, summary, blockquote, td, th, dt, dd, .stat-label, .lab-name, .lab-home, .tl-who";
+    var skip = ".search-results, form, .visually-hidden, .read-time, .nav-time, [aria-hidden='true'], script, style, noscript";
+    function add(el, text, weight) {
       text = clean(text);
-      if (text.length < 3) return;
-      var isHead = /^H[1-5]$/.test(el.tagName);
+      if (text.length < 2) return;
+      var isHead = /^H[1-5]$/.test(el.tagName) || el.classList.contains("tl-title") || el.classList.contains("lab-name");
       seen.push(el);
-      index.push({ el: el, text: text, lower: text.toLowerCase(), head: isHead,
+      var n = norm(text);
+      index.push({ el: el, text: text, lower: n, head: isHead, weight: weight || 0,
         section: sectionTitle(el), title: isHead ? text : headingFor(el) });
+      (n.match(/[a-z0-9']{3,}/g) || []).forEach(function (w) { w = w.replace(/'s?$/, ""); vocab[w] = (vocab[w] || 0) + 1; });
     }
     document.querySelectorAll("main .page-block").forEach(function (block) {
-      if (block.id === "figures") return;
-      // Charts and diagrams drawn as images: search their description
+      var low = (block.id === "figures" || block.id === "references" || block.id === "privacy" || block.id === "terms") ? 5 : 0;
       block.querySelectorAll("[role='img'][aria-label]").forEach(function (fig) {
         if (fig.closest(skip)) return;
-        add(fig, fig.getAttribute("aria-label") + " " + fig.textContent);
+        add(fig, fig.getAttribute("aria-label") + " " + textOf(fig), low);
       });
+      block.querySelectorAll("img[alt]").forEach(function (img) { if (!img.closest(skip) && img.alt) add(img, img.alt, low + 2); });
       block.querySelectorAll(sel).forEach(function (el) {
         if (el.closest(skip)) return;
-        if (el.tagName === "LI" && el.querySelector("p, li, details")) return;
+        if (el.tagName === "LI" && el.querySelector("p, li, details, .lab-name, .tl-who")) return;
         if (el.tagName === "SUMMARY" && el.querySelector(sel)) return;
+        if (el.tagName === "P" && el.classList.contains("tl-pop-title")) return;
         if (el.tagName !== "FIGCAPTION" && !el.classList.contains("fig-label") && el.closest("[role='img']")) return;
-        add(el, el.textContent);
+        if (el.matches(".lab-home") && el.querySelector(".lab-home")) return;
+        add(el, textOf(el), low);
       });
       // Any remaining text not inside an indexed element
       var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
       var node, parents = [];
       while ((node = walker.nextNode())) {
-        if (clean(node.nodeValue).length < 3) continue;
+        if (clean(node.nodeValue).length < 2) continue;
         var el = node.parentElement;
         if (!el || el.closest(skip) || el.closest("[role='img']")) continue;
         if (parents.indexOf(el) !== -1) continue;
@@ -675,57 +752,176 @@
         for (var k = 0; k < seen.length; k++) if (seen[k] === el || seen[k].contains(el)) { inIndexed = true; break; }
         if (inIndexed) continue;
         parents.push(el);
-        add(el, el.textContent);
+        add(el, textOf(el), low);
       }
     });
+    Object.keys(SYN).forEach(function (k) { if (k.indexOf(" ") < 0 && !vocab[k]) vocab[k] = 1; });
+    vocabList = Object.keys(vocab);
+  }
+
+  // Damerau-Levenshtein distance with an early exit
+  function dist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev2 = null, prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var best = i;
+      for (j = 1; j <= b.length; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        var v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+        cur[j] = v; if (v < best) best = v;
+      }
+      if (best > max) return max + 1;
+      prev2 = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+  function allowance(w) { return w.length <= 3 ? 0 : w.length <= 5 ? 1 : w.length <= 9 ? 2 : 3; }
+  // Closest words on the site to a word that matches nothing
+  function corrections(w) {
+    var max = allowance(w); if (!max) return [];
+    var out = [];
+    vocabList.forEach(function (v) {
+      if (v[0] !== w[0] && v[1] !== w[1]) return;
+      var d = dist(w, v, max);
+      // Also treat the word as a prefix still being typed
+      if (d > max && v.length > w.length) d = Math.min(d, dist(w, v.slice(0, w.length), max) + 0.5);
+      if (d <= max) out.push({ w: v, d: d, f: vocab[v] });
+    });
+    out.sort(function (a, b) { return a.d - b.d || b.f - a.f || a.w.length - b.w.length; });
+    return out.filter(function (o) { return o.d <= out[0].d; }).slice(0, 3).map(function (o) { return o.w; });
+  }
+
+  function matchesWord(lower, w) {
+    var vs = variants(w);
+    for (var i = 0; i < vs.length; i++) if (lower.indexOf(vs[i]) >= 0) return vs[i];
+    return null;
+  }
+  function search(words, phrase) {
+    var seenKey = {}, hits = [];
+    index.forEach(function (it) {
+      var used = [], score = it.weight + (it.head ? 0 : 10), first = 1e9;
+      for (var i = 0; i < words.length; i++) {
+        var m = matchesWord(it.lower, words[i]);
+        if (!m) return;
+        used.push(m);
+        var at = it.lower.indexOf(m); if (at < first) first = at;
+        if (m !== words[i]) score += 1;
+        if (new RegExp("(^|[^a-z0-9])" + m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(it.lower)) score -= 1.5;
+      }
+      if (phrase && words.length > 1 && it.lower.indexOf(phrase) >= 0) score -= 4;
+      var key = it.text.slice(0, 80);
+      if (seenKey[key]) return; seenKey[key] = 1;
+      hits.push({ it: it, score: score + first / 1000 + it.text.length / 20000, used: used });
+    });
+    hits.sort(function (a, b) { return a.score - b.score; });
+    return hits;
   }
 
   function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function snippet(text, words) {
-    var lower = text.toLowerCase(), at = lower.indexOf(words[0]);
-    var start = Math.max(0, at - 50), end = Math.min(text.length, at + 110);
-    var out = (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
-    out = esc(out);
-    words.forEach(function (w) {
-      var re = new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
-      out = out.replace(re, "<mark>$1</mark>");
+  function snippet(it, terms) {
+    var text = it.text, lower = it.lower, ranges = [];
+    terms.forEach(function (t) {
+      var from = 0, at;
+      while (t && (at = lower.indexOf(t, from)) >= 0) { ranges.push([at, at + t.length]); from = at + t.length; }
     });
-    return out;
+    ranges.sort(function (a, b) { return a[0] - b[0]; });
+    var first = ranges.length ? ranges[0][0] : 0;
+    var start = Math.max(0, first - 50), end = Math.min(text.length, first + 120);
+    var out = start > 0 ? "…" : "", pos = start;
+    ranges.forEach(function (r) {
+      if (r[1] <= pos || r[0] >= end) return;
+      var a = Math.max(r[0], pos), b = Math.min(r[1], end);
+      out += esc(text.slice(pos, a)) + "<mark>" + esc(text.slice(a, b)) + "</mark>"; pos = b;
+    });
+    return out + esc(text.slice(pos, end)) + (end < text.length ? "…" : "");
   }
-  var results = [], active = -1;
-  function render(q) {
-    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+
+  var results = [], active = -1, shown = LIMIT, lastQ = "";
+  function hitHtml(h, i) {
+    var it = h.it;
+    var meta = [it.section, it.head ? "" : it.title].filter(Boolean).filter(function (v, j, a) { return a.indexOf(v) === j; }).join(" · ");
+    return '<button type="button" class="search-hit" role="option" data-i="' + i + '">' +
+      (meta ? '<span class="search-where">' + esc(meta) + "</span>" : "") +
+      '<span class="search-text">' + snippet(it, h.used) + "</span></button>";
+  }
+  function suggestHtml(list, label) {
+    return '<p class="search-suggest">' + label + " " + list.map(function (s) {
+      return '<button type="button" class="search-sugg" data-q="' + esc(s) + '">' + esc(s) + "</button>";
+    }).join(" ") + "</p>";
+  }
+  function render(q, keepShown) {
+    lastQ = q;
+    var nq = norm(q).replace(/["']/g, " ");
+    var words = nq.split(/\s+/).filter(Boolean);
     if (!words.length) { wrap.classList.remove("searching"); box.innerHTML = ""; input.setAttribute("aria-expanded", "false"); return; }
     if (!index) build();
+    if (!keepShown) shown = LIMIT;
     wrap.classList.add("searching");
     input.setAttribute("aria-expanded", "true");
-    var seen = {}, hits = [];
-    index.forEach(function (it) {
-      for (var i = 0; i < words.length; i++) if (it.lower.indexOf(words[i]) < 0) return;
-      var key = it.text.slice(0, 80);
-      if (seen[key]) return; seen[key] = 1;
-      var score = (it.head ? 0 : 10) + it.lower.indexOf(words[0]) / 1000;
-      hits.push({ it: it, score: score });
+    var phrase = words.join(" ");
+    // Multi-word abbreviations such as "pap smear" or "self test"
+    if (SYN[phrase] && words.length > 1) words = [phrase];
+    var hits = search(words, phrase), head = "";
+
+    // Correct any word that matches nothing on the site
+    var fixed = words.slice(), changed = false, alts = [];
+    words.forEach(function (w, i) {
+      if (vocabHas(w)) return;
+      var c = corrections(w);
+      if (c.length) { fixed[i] = c[0]; changed = true; c.slice(1).forEach(function (x) { var a = words.slice(); a[i] = x; alts.push(a.join(" ")); }); }
     });
-    hits.sort(function (a, b) { return a.score - b.score; });
-    results = hits.slice(0, 8).map(function (h) { return h.it; });
+    if (!hits.length && changed) {
+      var fixedHits = search(fixed, fixed.join(" "));
+      if (fixedHits.length) {
+        hits = fixedHits;
+        head = '<p class="search-note">Showing results for <button type="button" class="search-sugg is-current" data-q="' + esc(fixed.join(" ")) + '">' + esc(fixed.join(" ")) + "</button></p>";
+        alts = alts.filter(function (a) { return search(a.split(" "), a).length; });
+        if (alts.length) head += suggestHtml(alts.slice(0, 2), "Or try");
+      }
+    } else if (hits.length && changed && hits.length < 3) {
+      var alt = fixed.join(" ");
+      if (search(fixed, alt).length > hits.length) head = suggestHtml([alt], "Did you mean");
+    }
+
+    results = hits.slice(0, shown).map(function (h) { return h.it; });
     active = -1;
-    if (!results.length) { box.innerHTML = '<p class="search-empty">No matches on this site.</p>'; return; }
-    box.innerHTML = results.map(function (it, i) {
-      var meta = [it.section, it.head ? "" : it.title].filter(Boolean).filter(function (v, j, a) { return a.indexOf(v) === j; }).join(" · ");
-      return '<button type="button" class="search-hit" role="option" data-i="' + i + '">' +
-        (meta ? '<span class="search-where">' + esc(meta) + "</span>" : "") +
-        '<span class="search-text">' + snippet(it.text, words) + "</span></button>";
-    }).join("") + (hits.length > 8 ? '<p class="search-more">' + (hits.length - 8) + " more. Add a word to narrow the search.</p>" : "");
+    if (!hits.length) {
+      box.innerHTML = '<p class="search-empty">No matches on this site.</p>' +
+        suggestHtml(["HPV", "screening", "treatment", "90-70-90", "self-sampling"], "Try");
+      return;
+    }
+    var count = '<p class="search-count">' + hits.length + (hits.length === 1 ? " result" : " results") + "</p>";
+    box.innerHTML = head + count + hits.slice(0, shown).map(hitHtml).join("") +
+      (hits.length > shown ? '<button type="button" class="search-all">Show all ' + hits.length + " results</button>" : "");
+  }
+  function vocabHas(w) {
+    var vs = variants(w);
+    for (var i = 0; i < vs.length; i++) {
+      if (vocab[vs[i]]) return true;
+      for (var k = 0; k < index.length; k++) if (index[k].lower.indexOf(vs[i]) >= 0) return true;
+    }
+    return false;
   }
   function go(i) {
     var it = results[i]; if (!it) return;
-    for (var d = it.el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    var el = it.el, pop = el.closest(".tl-pop"), popBtn = null;
+    if (pop) { popBtn = document.querySelector('button.tl-num[aria-controls="' + pop.id + '"]'); }
+    for (var d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    var folded = el.closest(".tl-folded");
+    if (folded) { var fb = document.querySelector('button.tl-more[data-fold="' + folded.id + '"]'); if (fb) fb.click(); else folded.classList.remove("tl-folded"); }
+    var pf = el.closest(".is-folded");
+    if (pf) { var pb = pf.querySelector("button.tl-more"); if (pb) pb.click(); else pf.classList.remove("is-folded"); }
+    var target = popBtn ? popBtn.closest("li") : el;
     var h = document.querySelector(".site-header");
-    var y = it.el.getBoundingClientRect().top + window.pageYOffset - (h ? h.getBoundingClientRect().height : 0) - 24;
+    var y = target.getBoundingClientRect().top + window.pageYOffset - (h ? h.getBoundingClientRect().height : 0) - 24;
     var reduce = document.documentElement.getAttribute("data-motion") === "reduced";
     window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
-    it.el.classList.remove("search-flash"); void it.el.offsetWidth; it.el.classList.add("search-flash");
+    setTimeout(function () {
+      if (popBtn && popBtn.getAttribute("aria-expanded") !== "true") popBtn.click();
+      el.classList.remove("search-flash"); void el.offsetWidth; el.classList.add("search-flash");
+    }, 0);
     input.value = ""; render(""); input.blur();
     wrap.classList.add("closed");
   }
@@ -746,9 +942,13 @@
   });
   box.addEventListener("mousedown", function (e) { e.preventDefault(); });
   box.addEventListener("click", function (e) {
+    var s = e.target.closest(".search-sugg");
+    if (s) { input.value = s.getAttribute("data-q"); render(input.value); input.focus(); return; }
+    if (e.target.closest(".search-all")) { shown = 1e6; render(lastQ, true); input.focus(); return; }
     var b = e.target.closest(".search-hit"); if (b) go(+b.getAttribute("data-i"));
   });
   wrap.addEventListener("mouseleave", function () { if (document.activeElement !== input) wrap.classList.remove("closed"); });
+  window.__siteSearch = function (q) { if (!index) build(); return { count: index.length, run: function () { render(q); return box.innerText; } }.run(); };
 })();
 
 /* Get involved buttons preselect the matching contact topic */
