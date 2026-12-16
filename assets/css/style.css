@@ -1734,3 +1734,8 @@ details.gl-drop > summary .ground-lead { font-size: 1.0625rem; }
 .flow-step small { margin-top: 0.2rem; }
 /* Darker grey so white text meets the 4.5:1 contrast guideline */
 .flow-step:not(:last-child) { background: #767676; border-color: #767676; }
+/* Model flows span the full text width; every box the same size */
+.flow { flex-wrap: nowrap; align-items: stretch; width: 100%; }
+.flow-step { flex: 1 1 0; min-width: 0; max-width: none; }
+.flow-arrow { align-self: center; flex: none; }
+.models > .model { min-width: 0; max-width: 100%; }
