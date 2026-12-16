@@ -1742,3 +1742,6 @@ details.gl-drop > summary .ground-lead { font-size: 1.0625rem; }
 .head-logo .logo-dots::before { opacity: 0; transform-origin: left center; animation: logoLineIn 0.4s ease 1.2s forwards; }
 .head-logo.dots-ready .logo-dots::before, .head-logo.dots-bounce .logo-dots::before { opacity: 1; animation: none; transform: translateY(-50%); }
 @media (prefers-reduced-motion: reduce) { .head-logo .logo-dots::before { opacity: 1; animation: none; } }
+/* Logo line sits within the original gap: no extra length */
+.logo-dots i:nth-child(3) { margin-left: 0; }
+.logo-dots::before { left: 1.5em; width: 0.28em; }
