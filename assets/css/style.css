@@ -1795,3 +1795,4 @@ html[data-motion="reduced"] .site-header .head-logo { transition: none; }
 html[data-motion="reduced"].js h1.chat .bubble, html[data-motion="reduced"] .js h1.chat .bubble { opacity: 1 !important; transform: none !important; transition: none !important; }
 html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat-seen { opacity: 1 !important; transition: none !important; }
 #path .path-intro { margin-bottom: 2.5rem; }
+#path .goal-h + .goal-chart { margin-top: 2.25rem !important; } #path .tl-heading + .target-row { margin-top: 1.5rem; }
