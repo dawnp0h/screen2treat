@@ -1274,8 +1274,30 @@ document.addEventListener("click", function (e) {
       if (p) p.classList.remove("is-pinned");
     });
   }
+  function place(b) {
+    var p = document.getElementById(b.getAttribute("aria-controls"));
+    var li = b.closest("li");
+    if (!p || !li) return;
+    var room = li.getBoundingClientRect().left - 40;
+    p.classList.remove("at-left", "as-sheet", "as-inline");
+    p.style.width = "";
+    if (room >= 240) {
+      if (p.previousElementSibling !== b) b.insertAdjacentElement("afterend", p);
+      p.classList.add("at-left"); p.style.width = Math.min(room, 380) + "px";
+    } else {
+      var anchor = li.querySelector(".tl-text") || li.querySelector(".tl-title");
+      if (anchor && p.previousElementSibling !== anchor) anchor.insertAdjacentElement("afterend", p);
+      p.classList.add("as-inline");
+    }
+  }
+  nums.forEach(function (b) {
+    b.addEventListener("mouseenter", function () { place(b); });
+    b.addEventListener("focus", function () { place(b); });
+  });
+  window.addEventListener("resize", function () { nums.forEach(function (b) { if (b.getAttribute("aria-expanded") === "true") place(b); }); });
   nums.forEach(function (b) {
     b.addEventListener("click", function (e) {
+      place(b);
       e.stopPropagation();
       var p = document.getElementById(b.getAttribute("aria-controls"));
       var open = b.getAttribute("aria-expanded") !== "true";
