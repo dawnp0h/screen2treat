@@ -995,6 +995,11 @@ document.addEventListener("click", function (e) {
     var played = false;
     function play() {
       if (played) return; played = true;
+      if (document.documentElement.getAttribute("data-motion") === "reduced") {
+        bubbles.forEach(function (b) { b.classList.add("sent"); });
+        if (status) { status.textContent = finalText; status.classList.add("on"); }
+        return;
+      }
       var t = 250;
       bubbles.forEach(function (b, i) {
         setTimeout(function () { b.classList.add("sent"); }, t);

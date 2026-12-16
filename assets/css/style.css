@@ -1791,3 +1791,6 @@ html[data-motion="reduced"] .site-header .head-logo { transition: none; }
 #home .cta .cta-about { font-size: 0.9rem; }
 #home .cta .cta-about { margin-bottom: 1.25rem; }
 #home .cta .cta-about { font-size: 1rem; }
+/* Reduce motion: chat bubbles and their status are shown in place, with no entrance */
+html[data-motion="reduced"].js h1.chat .bubble, html[data-motion="reduced"] .js h1.chat .bubble { opacity: 1 !important; transform: none !important; transition: none !important; }
+html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat-seen { opacity: 1 !important; transition: none !important; }
