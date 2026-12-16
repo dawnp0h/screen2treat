@@ -1723,3 +1723,8 @@ details.gl-drop > summary .ground-lead { font-size: 1.0625rem; }
 .flow-step { padding-left: 0.72rem; padding-right: 0.72rem; }
 .flow-arrow { width: 18px; height: 4px; margin: 0 0.1rem; }
 .flow-arrow::before { width: 4px; height: 4px; box-shadow: 7px 0 0 #b5b5b5, 14px 0 0 var(--text); }
+/* Model flows: arrows again; earlier steps filled in the logo's grey, Treat stays black */
+.flow-arrow { font-size: 0.85rem; line-height: 1; width: auto; height: auto; margin: 0; color: var(--muted); }
+.flow-arrow::before { content: none; }
+.flow-step:not(:last-child) { background: #b5b5b5; border-color: #b5b5b5; color: #141414; }
+.flow-step:not(:last-child) small { color: #3a3a3a; }
