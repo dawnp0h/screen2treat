@@ -1261,3 +1261,42 @@ document.addEventListener("click", function (e) {
     btn.textContent = open ? "See less" : "See more";
   });
 })();
+
+// ---------- Pathway: component cards on hover, pinned on click ----------
+(function () {
+  var nums = Array.prototype.slice.call(document.querySelectorAll(".timeline button.tl-num"));
+  if (!nums.length) return;
+  function close(except) {
+    nums.forEach(function (b) {
+      if (b === except) return;
+      b.setAttribute("aria-expanded", "false");
+      var p = document.getElementById(b.getAttribute("aria-controls"));
+      if (p) p.classList.remove("is-pinned");
+    });
+  }
+  nums.forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var p = document.getElementById(b.getAttribute("aria-controls"));
+      var open = b.getAttribute("aria-expanded") !== "true";
+      close(b);
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      if (p) p.classList.toggle("is-pinned", open);
+    });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".tl-pop")) close(null); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(null); });
+})();
+
+// ---------- "See more" folds (any button.tl-more with data-fold) ----------
+(function () {
+  document.querySelectorAll("button.tl-more[data-fold]").forEach(function (btn) {
+    var list = document.getElementById(btn.getAttribute("data-fold"));
+    if (!list) return;
+    btn.addEventListener("click", function () {
+      var open = list.classList.toggle("tl-folded") === false;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "See less" : "See more";
+    });
+  });
+})();

@@ -1673,3 +1673,20 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 .ground-toggle { border: 0 !important; border-radius: 0; }
 .ground summary:hover .ground-toggle { border-color: transparent; }
 .ground-toggle::before { border-right-width: 1.75px; border-bottom-width: 1.75px; width: 0.5rem; height: 0.5rem; }
+/* Pathway: component numbers open an information card */
+.timeline button.tl-num { appearance: none; border: 0; padding: 0; margin: 0; cursor: help; z-index: 2; transition: background-color 0.15s ease, color 0.15s ease; }
+.timeline button.tl-num .tl-q { display: none; font-weight: 600; }
+.timeline button.tl-num:hover, .timeline button.tl-num:focus-visible, .timeline button.tl-num[aria-expanded="true"] { background: var(--text); color: var(--bg); outline: none; }
+.timeline button.tl-num:hover .tl-n, .timeline button.tl-num:focus-visible .tl-n, .timeline button.tl-num[aria-expanded="true"] .tl-n { display: none; }
+.timeline button.tl-num:hover .tl-q, .timeline button.tl-num:focus-visible .tl-q, .timeline button.tl-num[aria-expanded="true"] .tl-q { display: inline; }
+.tl-pop { display: none; position: absolute; z-index: 20; left: 0; top: 34px; width: min(32rem, calc(100vw - 3rem)); padding: 1.1rem 1.25rem 1.15rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); }
+.tl-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.timeline button.tl-num:hover + .tl-pop, .timeline button.tl-num:focus-visible + .tl-pop, .tl-pop:hover, .tl-pop.is-pinned { display: block; }
+.tl-pop .tl-pop-title { margin: 0 0 0.5rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); }
+.tl-pop p { margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--text); }
+/* Pathway: first component shown, second previewed, the rest behind "See more" */
+.timeline.tl-folded > li:nth-child(n+3) { display: none; }
+.timeline.tl-folded > li:nth-child(2) { max-height: 4.6rem; overflow: hidden; padding-bottom: 0; opacity: 0.6; pointer-events: none; -webkit-mask: linear-gradient(to bottom, #000 25%, transparent 100%); mask: linear-gradient(to bottom, #000 25%, transparent 100%); }
+.timeline.tl-folded::after { display: none; }
+.timeline.tl-folded::before { bottom: 0; -webkit-mask: linear-gradient(to bottom, #000 80%, transparent); mask: linear-gradient(to bottom, #000 80%, transparent); }
+.tl-fold-toggle { margin: 0.9rem 0 1.6rem 3rem; }
