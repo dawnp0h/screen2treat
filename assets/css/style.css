@@ -1708,3 +1708,6 @@ details.pathway-drop.is-static > summary .ground-toggle { display: none; }
 /* Narrow screens: the card opens in place under the component text, pushing content down */
 .tl-pop.as-inline { position: static; width: auto; margin: 0.8rem 0 0.4rem; box-shadow: none; }
 .tl-pop.as-inline::before { display: none; }
+/* Global commitments drop-downs: one-line headings, two-line summaries, one consistent scale */
+details.gl-drop > summary h3 { font-size: 1.4375rem; }
+details.gl-drop > summary .ground-lead { font-size: 1.0625rem; }
