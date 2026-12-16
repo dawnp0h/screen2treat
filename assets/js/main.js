@@ -31,8 +31,16 @@
   // ---------- Header ----------
   var headerSlot = document.querySelector('[data-include="header"]');
   if (headerSlot) {
-    var links = NAV.filter(function (item) { return item.menu !== false; }).map(function (item) {
-      return '<li' + (item.rule ? ' class="nav-rule"' : "") + '><a href="' + item.href + '">' + item.label + "</a></li>";
+    // Menu items in groups; each group ends at an item marked with a rule
+    var groups = [[]];
+    NAV.filter(function (item) { return item.menu !== false; }).forEach(function (item) {
+      groups[groups.length - 1].push(item);
+      if (item.rule) groups.push([]);
+    });
+    var links = groups.filter(function (g) { return g.length; }).map(function (g, i, all) {
+      return '<li class="nav-group ng' + (i + 1) + (i < all.length - 1 ? " nav-rule" : "") + '"><ul>' + g.map(function (item) {
+        return '<li><a href="' + item.href + '">' + item.label + "</a></li>";
+      }).join("") + "</ul></li>";
     }).join("");
 
     headerSlot.outerHTML =
