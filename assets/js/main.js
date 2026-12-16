@@ -1107,9 +1107,9 @@ document.addEventListener("click", function (e) {
   var box = document.createElement("div");
   box.className = "tools";
   box.innerHTML =
+    '<button type="button" class="tool-btn" id="toggle-motion" aria-pressed="false" aria-label="Reduce motion" title="Reduce motion">' + still + '</button>' +
     '<button type="button" class="tool-btn" id="toggle-theme" aria-pressed="false" aria-label="Night mode" title="Night mode">' + moon + sun + '</button>' +
     '<button type="button" class="tool-btn" id="toggle-palette" aria-pressed="false" aria-label="Colour-accessible palette" title="Colour-accessible palette">' + eye + '</button>' +
-    '<button type="button" class="tool-btn" id="toggle-motion" aria-pressed="false" aria-label="Reduce motion" title="Reduce motion">' + still + '</button>' +
     '<button type="button" class="tool-btn" id="undo-jump" aria-label="Back to where you were" title="Back to where you were" disabled>' + undoIcon + '</button>' +
     '<button type="button" class="tool-btn" id="section-top" aria-label="Go to top of section" title="Go to top of section">' + chev + '</button>';
   document.body.appendChild(box);
