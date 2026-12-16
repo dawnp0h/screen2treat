@@ -1749,3 +1749,5 @@ details.model-drop .flow + .fig-sub { margin-bottom: 3.5rem !important; }
 /* Whole page at 110% on larger screens */
 @media (min-width: 900px) { html { zoom: 1.1; } }
 .tl-pop.is-hover { display: block; }
+/* Section question drop-downs: one size, each on one line (matches the commitment drop-downs) */
+details.sec-drop > summary h2 { font-size: 1.4375rem; }
