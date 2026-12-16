@@ -1744,3 +1744,5 @@ details.model-drop .ground-body > .flow:first-child { margin-top: 2rem !importan
 details.model-drop .flow + .fig-sub { margin-bottom: 2.25rem !important; }
 details.model-drop .ground-body > .flow:first-child { margin-top: 3.25rem !important; }
 details.model-drop .flow + .fig-sub { margin-bottom: 3.5rem !important; }
+#response details.model-drop .ground-body > .flow:first-child { margin-top: 3.25rem !important; }
+#response details.model-drop .flow + .fig-sub { margin-bottom: 3.5rem !important; }
