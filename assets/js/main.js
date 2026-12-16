@@ -1542,3 +1542,24 @@ document.addEventListener("click", function (e) {
   });
 })();
 document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("mouseleave", function () { p.classList.remove("is-hover"); }); });
+
+// ---------- Landing statement: second line sized to the width of the first ----------
+(function () {
+  var h = document.querySelector(".statement");
+  var top = h && h.querySelector("span:not(.quiet)"), q = h && h.querySelector(".quiet");
+  if (!top || !q) return;
+  function fit() {
+    q.style.fontSize = ""; q.style.whiteSpace = "";
+    var c = h.clientWidth;
+    top.style.whiteSpace = q.style.whiteSpace = "nowrap";
+    top.style.width = q.style.width = "max-content";
+    var w1 = top.offsetWidth, w2 = q.offsetWidth;
+    top.style.whiteSpace = top.style.width = q.style.width = "";
+    if (!w1 || !w2) return;
+    var size = parseFloat(getComputedStyle(q).fontSize) * Math.min(w1, c) / w2;
+    q.style.fontSize = (Math.floor(size * 10) / 10) + "px";
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener("resize", fit);
+})();
