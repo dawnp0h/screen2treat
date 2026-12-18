@@ -1822,3 +1822,4 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 /* Pathway headings: same size as the number, centred on the number circle */
 .timeline .tl-title { font-size: 0.78rem; line-height: 16px; margin-top: 0; padding-top: 6px; }
 .timeline .tl-title { font-size: 1.05rem; line-height: 22px; padding-top: 3px; }
+.timeline .tl-title { font-size: calc(1.05rem - 0.5pt); }
