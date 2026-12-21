@@ -1824,3 +1824,10 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 .timeline .tl-title { font-size: 1.05rem; line-height: 22px; padding-top: 3px; }
 .timeline .tl-title { font-size: calc(1.05rem - 0.5pt); }
 .timeline .tl-title { letter-spacing: 0.02em; }
+/* Resources: three plain groups with bulleted lists */
+#resources .res-group { border-top: 1px solid var(--rule); padding: 1.8rem 0 2.2rem; }
+#resources .res-group:last-child { border-bottom: 1px solid var(--rule); }
+#resources .res-group h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; line-height: 1.2; margin: 0 0 0.4rem; }
+#resources .res-sub { font-family: var(--serif); font-weight: 600; margin: 0 0 1.1rem; }
+#resources .res-list { margin: 0; padding-left: 1.2rem; }
+#resources .res-list li { margin: 0 0 0.45rem; line-height: 1.6; }
