@@ -1867,3 +1867,13 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 .res-toggle { font: inherit; font-family: var(--sans); font-size: 0.85rem; color: var(--text); background: none; border: 0; padding: 0; margin: 0 0 1rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .res-toggle:hover, .res-toggle:focus-visible { text-decoration-thickness: 2px; }
 #resources .res-collapsed .res-toggle { margin-bottom: 0; }
+/* Menu: single vertical column, groups divided by inset horizontal lines */
+@media (min-width: 721px) {
+  .site-nav > ul { flex-direction: column !important; align-items: stretch !important; padding: 0.6rem 0 0.9rem !important; }
+  .site-nav > ul > li.nav-group { padding: 0 1rem; position: relative; }
+  .site-nav > ul > li.nav-group + li.nav-group { border-left: 0 !important; margin-top: 1.3rem !important; padding-top: 1.3rem; }
+  .site-nav > ul > li.nav-group + li.nav-group::before { content: ""; position: absolute; top: 0; left: 1rem; right: 1rem; border-top: 1px solid var(--rule); }
+  .site-nav ul ul { gap: 0.5rem; }
+  .site-nav .nav-logo { padding: 1.3rem 1rem 1rem !important; }
+  .site-nav .nav-logo::before { left: 1rem !important; right: 1rem !important; }
+}
