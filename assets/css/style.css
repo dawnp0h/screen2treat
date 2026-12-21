@@ -1857,3 +1857,8 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
   #print-sheet .ps-refs a { color: #000; text-decoration: none; overflow-wrap: anywhere; }
   @page { margin: 18mm 16mm; }
 }
+/* Resources: smaller content text */
+#resources .res-group h3 { font-size: 1.35rem; }
+#resources .res-sub { font-size: 0.95rem; }
+#resources .res-list li { font-size: 0.95rem; line-height: 1.55; }
+#resources .page-header .lead { font-size: 1rem; }
