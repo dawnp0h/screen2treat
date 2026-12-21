@@ -1877,3 +1877,5 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
   .site-nav .nav-logo { padding: 1.3rem 1rem 1rem !important; }
   .site-nav .nav-logo::before { left: 1rem !important; right: 1rem !important; }
 }
+
+#resources .res-sub{font-weight:400}
