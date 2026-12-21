@@ -1861,7 +1861,6 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 #resources .res-group h3 { font-size: 1.35rem; }
 #resources .res-sub { font-size: 0.95rem; }
 #resources .res-list li { font-size: 0.95rem; line-height: 1.55; }
-#resources .page-header .lead { font-size: 1rem; }
 /* Resources: lists hidden until "Display all" is clicked */
 #resources .res-collapsed .res-list { display: none; }
 #resources .res-sub { margin-bottom: 0.6rem; }
