@@ -1637,12 +1637,12 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
       tog.className = "res-toggle";
       tog.setAttribute("aria-expanded", "false");
       tog.setAttribute("aria-controls", list.id);
-      tog.textContent = "Display all";
+      tog.textContent = "Show";
       sub.insertAdjacentElement("afterend", tog);
       tog.addEventListener("click", function () {
         var open = group.classList.toggle("res-collapsed") === false;
         tog.setAttribute("aria-expanded", open ? "true" : "false");
-        tog.textContent = open ? "Hide all" : "Display all";
+        tog.textContent = open ? "Hide" : "Show";
       });
     }
     var h = group.querySelector("h3");
