@@ -1831,3 +1831,29 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 #resources .res-sub { font-family: var(--serif); font-weight: 600; margin: 0 0 1.1rem; }
 #resources .res-list { margin: 0; padding-left: 1.2rem; }
 #resources .res-list li { margin: 0 0 0.45rem; line-height: 1.6; }
+/* Resources: print button at the top right of each subsection */
+#resources .res-group { position: relative; }
+#resources .res-group h3 { padding-right: 2.75rem; }
+.res-print { position: absolute; top: 1.85rem; right: 0; width: 2.1rem; height: 2.1rem; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 50%; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.res-print:hover, .res-print:focus-visible { color: var(--text); border-color: var(--text); }
+@media screen { #print-sheet { display: none; } }
+@media print {
+  html.print-res body > *:not(#print-sheet) { display: none !important; }
+  html.print-res, html.print-res body { background: #fff !important; zoom: 1 !important; }
+  #print-sheet { display: block; color: #000; font-family: var(--serif); font-size: 11pt; line-height: 1.5; }
+  #print-sheet .ps-head, #print-sheet .ps-foot { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--sans); font-size: 8.5pt; color: #555; }
+  #print-sheet .ps-head { border-bottom: 1px solid #999; padding-bottom: 6pt; margin-bottom: 18pt; }
+  #print-sheet .ps-foot { border-top: 1px solid #999; padding-top: 6pt; margin-top: 24pt; }
+  #print-sheet .res-group { border: 0 !important; padding: 0 !important; }
+  #print-sheet .res-group h3 { font-size: 18pt; font-weight: 400; margin: 0 0 4pt; padding: 0; }
+  #print-sheet .res-sub { font-weight: 600; margin: 0 0 12pt; }
+  #print-sheet .res-list { padding-left: 14pt; margin: 0; }
+  #print-sheet .res-list li { margin: 0 0 4pt; break-inside: avoid; }
+  #print-sheet .cite, #print-sheet .cite a { font-family: inherit !important; font-size: inherit !important; color: #000 !important; text-decoration: none !important; border: 0 !important; }
+  #print-sheet .ps-refs { margin-top: 20pt; }
+  #print-sheet .ps-refs h4 { font-size: 13pt; font-weight: 600; margin: 0 0 8pt; }
+  #print-sheet .ps-refs ol { list-style: none; padding: 0; margin: 0; }
+  #print-sheet .ps-refs li { padding-left: 18pt; text-indent: -18pt; margin: 0 0 5pt; font-size: 9.5pt; break-inside: avoid; }
+  #print-sheet .ps-refs a { color: #000; text-decoration: none; overflow-wrap: anywhere; }
+  @page { margin: 18mm 16mm; }
+}

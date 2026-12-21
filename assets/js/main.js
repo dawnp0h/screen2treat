@@ -1577,3 +1577,67 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener("resize", fit);
 })();
+
+// ---------- Resources: print one subsection with its full references ----------
+(function () {
+  var groups = document.querySelectorAll("#resources .res-group");
+  if (!groups.length) return;
+  var ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M6 14h12v7H6z"/></svg>';
+  var SITE = "https://dawnp0h.github.io/screen2treat/#resources";
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function build(group) {
+    var title = group.querySelector("h3").textContent.trim();
+    var clone = group.cloneNode(true);
+    clone.querySelectorAll(".res-print").forEach(function (b) { b.remove(); });
+    // Full references for the citations in this subsection only, in reference-list order
+    var all = Array.prototype.slice.call(document.querySelectorAll(".ref-list > li"));
+    var found = [], missing = [];
+    group.querySelectorAll(".cite").forEach(function (span) {
+      var parts = span.textContent.replace(/^\(|\)$/g, "").split(/;\s*/);
+      var links = span.querySelectorAll("a.cite-link");
+      links.forEach(function (a) {
+        var li = document.getElementById(a.getAttribute("href").slice(1));
+        if (li && found.indexOf(li) === -1) found.push(li);
+      });
+      if (links.length < parts.length) parts.forEach(function (p) {
+        var linked = Array.prototype.some.call(links, function (a) { return a.textContent.trim() === p.trim(); });
+        if (!linked && missing.indexOf(p) === -1) missing.push(p.trim());
+      });
+    });
+    found.sort(function (a, b) { return all.indexOf(a) - all.indexOf(b); });
+    var refs = found.map(function (li) { return "<li>" + li.innerHTML + "</li>"; }).join("") +
+      missing.map(function (p) { return "<li>" + esc(p) + ". Reference not found.</li>"; }).join("");
+    var date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    var sheet = document.createElement("div");
+    sheet.id = "print-sheet";
+    sheet.innerHTML =
+      '<header class="ps-head"><span class="ps-site">Screen to Treat</span><span class="ps-title">' + esc(title) + "</span></header>" +
+      '<div class="ps-body"></div>' +
+      (refs ? '<section class="ps-refs"><h4>References</h4><ol>' + refs + "</ol></section>" : "") +
+      '<footer class="ps-foot"><span>' + SITE + "</span><span>Printed " + date + "</span></footer>";
+    sheet.querySelector(".ps-body").appendChild(clone);
+    return sheet;
+  }
+  function cleanup() {
+    var s = document.getElementById("print-sheet");
+    if (s) s.remove();
+    document.documentElement.classList.remove("print-res");
+  }
+  window.addEventListener("afterprint", cleanup);
+  groups.forEach(function (group) {
+    var h = group.querySelector("h3");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "res-print";
+    btn.setAttribute("aria-label", "Print this list: " + h.textContent.trim());
+    btn.title = "Print this list";
+    btn.innerHTML = ICON;
+    group.insertBefore(btn, group.firstChild);
+    btn.addEventListener("click", function () {
+      cleanup();
+      document.body.appendChild(build(group));
+      document.documentElement.classList.add("print-res");
+      window.print();
+    });
+  });
+})();
