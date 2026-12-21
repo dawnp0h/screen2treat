@@ -1862,3 +1862,9 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 #resources .res-sub { font-size: 0.95rem; }
 #resources .res-list li { font-size: 0.95rem; line-height: 1.55; }
 #resources .page-header .lead { font-size: 1rem; }
+/* Resources: lists hidden until "Display all" is clicked */
+#resources .res-collapsed .res-list { display: none; }
+#resources .res-sub { margin-bottom: 0.6rem; }
+.res-toggle { font: inherit; font-family: var(--sans); font-size: 0.85rem; color: var(--text); background: none; border: 0; padding: 0; margin: 0 0 1rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.res-toggle:hover, .res-toggle:focus-visible { text-decoration-thickness: 2px; }
+#resources .res-collapsed .res-toggle { margin-bottom: 0; }

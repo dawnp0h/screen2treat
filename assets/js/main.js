@@ -920,6 +920,8 @@
     for (var d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
     var folded = el.closest(".tl-folded");
     if (folded) { var fb = document.querySelector('button.tl-more[data-fold="' + folded.id + '"]'); if (fb) fb.click(); else folded.classList.remove("tl-folded"); }
+    var rc = el.closest(".res-collapsed");
+    if (rc) { var rt = rc.querySelector(".res-toggle"); if (rt) rt.click(); }
     var pf = el.closest(".is-folded");
     if (pf) { var pb = pf.querySelector("button.tl-more"); if (pb) pb.click(); else pf.classList.remove("is-folded"); }
     var target = popBtn ? popBtn.closest("li") : el;
@@ -1588,7 +1590,8 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   function build(group) {
     var title = group.querySelector("h3").textContent.trim();
     var clone = group.cloneNode(true);
-    clone.querySelectorAll(".res-print").forEach(function (b) { b.remove(); });
+    clone.querySelectorAll(".res-print, .res-toggle").forEach(function (b) { b.remove(); });
+    clone.classList.remove("res-collapsed");
     // Full references for the citations in this subsection only, in reference-list order
     var all = Array.prototype.slice.call(document.querySelectorAll(".ref-list > li"));
     var found = [], missing = [];
@@ -1625,6 +1628,23 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   }
   window.addEventListener("afterprint", cleanup);
   groups.forEach(function (group) {
+    var list = group.querySelector(".res-list"), sub = group.querySelector(".res-sub");
+    if (list && sub) {
+      if (!list.id) list.id = "res-list-" + Math.random().toString(36).slice(2, 8);
+      group.classList.add("res-collapsed");
+      var tog = document.createElement("button");
+      tog.type = "button";
+      tog.className = "res-toggle";
+      tog.setAttribute("aria-expanded", "false");
+      tog.setAttribute("aria-controls", list.id);
+      tog.textContent = "Display all";
+      sub.insertAdjacentElement("afterend", tog);
+      tog.addEventListener("click", function () {
+        var open = group.classList.toggle("res-collapsed") === false;
+        tog.setAttribute("aria-expanded", open ? "true" : "false");
+        tog.textContent = open ? "Hide all" : "Display all";
+      });
+    }
     var h = group.querySelector("h3");
     var btn = document.createElement("button");
     btn.type = "button";
