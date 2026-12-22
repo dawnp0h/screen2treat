@@ -1662,3 +1662,26 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   });
 })();
 
+
+/* Screening map tooltip */
+(function () {
+  document.querySelectorAll(".map-wrap").forEach(function (wrap) {
+    var tip = wrap.querySelector(".map-tip"), cur = null;
+    function show(el, x, y) {
+      if (cur && cur !== el) cur.classList.remove("on");
+      cur = el; el.classList.add("on");
+      tip.innerHTML = "";
+      var b = document.createElement("b"); b.textContent = el.getAttribute("data-n");
+      var s = document.createElement("span"); s.textContent = el.getAttribute("data-v");
+      tip.appendChild(b); tip.appendChild(s); tip.hidden = false;
+      var r = wrap.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+      var left = Math.min(Math.max(x - r.left + 12, 0), r.width - tw);
+      var top = y - r.top - th - 12; if (top < 0) top = y - r.top + 16;
+      tip.style.left = left + "px"; tip.style.top = top + "px";
+    }
+    function hide() { tip.hidden = true; if (cur) cur.classList.remove("on"); cur = null; }
+    wrap.addEventListener("pointermove", function (e) { var t = e.target.closest("path[data-n]"); if (t) show(t, e.clientX, e.clientY); else hide(); });
+    wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
+    document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); });
+  });
+})();
