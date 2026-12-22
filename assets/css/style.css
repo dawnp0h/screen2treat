@@ -1891,3 +1891,7 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 .target-row li { border-top: 0 !important; padding-top: 0 !important; }
 .target-row .pillar-num { border-bottom: 2px solid var(--text); padding-bottom: 0.9rem; margin: 0 0 1.5rem; }
 @media (max-width: 560px) { .target-row li + li { margin-top: 1.75rem; } }
+
+.header-inner .logo-wrap { flex-direction: column; align-items: flex-start; }
+.current-section { margin: 0.15rem 0 0; font-size: 0.72rem; }
+.current-section .cs-sep { display: none; }
