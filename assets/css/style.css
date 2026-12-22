@@ -1888,3 +1888,6 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 }
 
 .target-row .pillar-num { font-family: var(--sans); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); text-align: center; margin: 0 0 0.35rem; line-height: 1.2; }
+.target-row li { border-top: 0 !important; padding-top: 0 !important; }
+.target-row .pillar-num { border-bottom: 2px solid var(--text); padding-bottom: 0.9rem; margin: 0 0 1.5rem; }
+@media (max-width: 560px) { .target-row li + li { margin-top: 1.75rem; } }
