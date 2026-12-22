@@ -1886,3 +1886,5 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
   #print-sheet .ps-dots i { display: block; width: 0.61em; height: 0.61em; border-radius: 50%; background: #b5b5b5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #print-sheet .ps-dots i:last-child { background: #000 !important; }
 }
+
+.target-row .pillar-num { font-family: var(--sans); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); text-align: center; margin: 0 0 0.35rem; line-height: 1.2; }
