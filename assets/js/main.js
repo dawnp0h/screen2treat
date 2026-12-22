@@ -1662,22 +1662,3 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   });
 })();
 
-/* Seasonal greeting: shown from 15 December to 6 January only */
-(function () {
-  var d = new Date(), m = d.getMonth(), day = d.getDate();
-  if (!((m === 11 && day >= 15) || (m === 0 && day <= 6))) return;
-  var inner = document.querySelector(".site-header .header-inner");
-  var logo = inner && inner.querySelector(".head-logo");
-  if (!inner || !logo) return;
-  var candle = '<span class="xm-candle" aria-hidden="true"><i class="xm-flame"></i><i class="xm-wax"></i></span>';
-  var g = document.createElement("p");
-  g.className = "xmas-greeting";
-  g.innerHTML = candle + '<span class="xm-text">Merry Christmas</span>' + candle;
-  inner.appendChild(g);
-  function place() { var a = logo.getBoundingClientRect(), b = inner.getBoundingClientRect(); g.style.top = (a.top - b.top) + "px"; g.style.height = a.height + "px"; var t = g.querySelector(".xm-text").getBoundingClientRect(); var dy = (t.top + t.bottom - a.top - a.bottom) / 2; if (Math.abs(dy) > 0.25) g.style.top = (a.top - b.top - dy) + "px"; }
-  var q = 0; function soon() { if (!q) q = requestAnimationFrame(function () { q = 0; place(); }); }
-  place(); window.addEventListener("resize", soon); window.addEventListener("scroll", soon, { passive: true });
-  var hd = document.querySelector(".site-header"); if (hd) hd.addEventListener("transitionend", soon);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  document.documentElement.classList.add("festive");
-})();
