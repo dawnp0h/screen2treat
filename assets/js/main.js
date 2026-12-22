@@ -1614,7 +1614,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     var sheet = document.createElement("div");
     sheet.id = "print-sheet";
     sheet.innerHTML =
-      '<header class="ps-head"><span class="ps-site">Screen to Treat</span><span class="ps-title">' + esc(title) + "</span></header>" +
+      '<header class="ps-head"><span class="ps-site">Screen to Treat<span class="ps-dots" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="ps-title">' + esc(title) + "</span></header>" +
       '<div class="ps-body"></div>' +
       (refs ? '<section class="ps-refs"><h4>References</h4><ol>' + refs + "</ol></section>" : "") +
       '<footer class="ps-foot"><span>' + SITE + "</span><span>Printed " + date + "</span></footer>";

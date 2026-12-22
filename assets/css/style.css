@@ -1846,7 +1846,7 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
   #print-sheet .ps-foot { border-top: 1px solid #999; padding-top: 6pt; margin-top: 24pt; }
   #print-sheet .res-group { border: 0 !important; padding: 0 !important; }
   #print-sheet .res-group h3 { font-size: 18pt; font-weight: 400; margin: 0 0 4pt; padding: 0; }
-  #print-sheet .res-sub { font-weight: 600; margin: 0 0 12pt; }
+  #print-sheet .res-sub { font-weight: 400; margin: 0 0 12pt; }
   #print-sheet .res-list { padding-left: 14pt; margin: 0; }
   #print-sheet .res-list li { margin: 0 0 4pt; break-inside: avoid; }
   #print-sheet .cite, #print-sheet .cite a { font-family: inherit !important; font-size: inherit !important; color: #000 !important; text-decoration: none !important; border: 0 !important; }
@@ -1879,3 +1879,10 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 }
 
 #resources .res-sub{font-weight:400}
+
+@media print {
+  #print-sheet .ps-site { display: inline-flex; align-items: center; color: #000; }
+  #print-sheet .ps-dots { display: inline-flex; align-items: center; gap: 0.28em; margin-left: 0.61em; }
+  #print-sheet .ps-dots i { display: block; width: 0.61em; height: 0.61em; border-radius: 50%; background: #b5b5b5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #print-sheet .ps-dots i:last-child { background: #000 !important; }
+}
