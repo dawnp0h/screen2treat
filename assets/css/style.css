@@ -1895,3 +1895,18 @@ html[data-motion="reduced"].js .chat-seen, html[data-motion="reduced"] .js .chat
 .header-inner .logo-wrap { flex-direction: column; align-items: flex-start; }
 .current-section { margin: 0.15rem 0 0; font-size: 0.72rem; }
 .current-section .cs-sep { display: none; }
+
+/* Seasonal greeting */
+.site-header .header-inner { position: relative; }
+.xmas-greeting { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; display: flex; align-items: center; gap: 0.6rem; font-family: var(--sans); font-size: 13.6px; font-weight: 500; letter-spacing: 0.01em; line-height: 1; color: #6E1E2B; white-space: nowrap; pointer-events: none; }
+.xm-candle { display: inline-flex; flex-direction: column; align-items: center; transform: translateY(-1px); }
+.xm-flame { display: block; width: 4px; height: 6px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #F2C94C; box-shadow: 0 0 5px 1px rgba(242, 201, 76, 0.5); transform-origin: 50% 100%; animation: xm-flicker 2.8s ease-in-out infinite; }
+.xm-candle:last-child .xm-flame { animation-delay: 1.3s; }
+.xm-wax { display: block; width: 3px; height: 9px; margin-top: 1px; background: #C9A227; border-radius: 1px; }
+@keyframes xm-flicker { 0%, 100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.82; transform: scaleY(0.88); } }
+html[data-motion="reduced"] .xm-flame { animation: none; }
+@media (prefers-reduced-motion: reduce) { .xm-flame { animation: none; } }
+html[data-theme="dark"] .xmas-greeting { color: #E8C877; }
+@media (max-width: 720px) { .xmas-greeting { left: auto; right: 3.75rem; transform: none; } }
+@media (max-width: 360px) { .xmas-greeting { display: none; } }
+@media print { .xmas-greeting { display: none !important; } }
