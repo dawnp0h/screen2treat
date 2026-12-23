@@ -1920,3 +1920,12 @@ html[data-theme="dark"] .map-hatch-line { stroke: #4a4844; } html[data-theme="da
 .map-table th { color: var(--muted); } .map-table td:nth-child(n+2), .map-table th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
 .map-sw { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); } html[data-theme="dark"] .map-sw { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
 .map-fig .map-src { display: block; margin-top: 0.45rem; }
+
+/* Pathway pop-ups as a window docked on the left (desktop) */
+.tl-pop.as-window { position: fixed; left: 1.25rem; top: 5.25rem; right: auto; bottom: auto; max-height: calc(100vh - 7rem); overflow-y: auto; z-index: 60; padding: 1.15rem 1.35rem 1.25rem; border-radius: 10px; box-shadow: 0 10px 34px rgba(0,0,0,0.12); }
+.tl-pop.as-window::before { display: none; }
+.tl-pop-close { display: none; }
+.tl-pop.as-window .tl-pop-close { display: block; position: sticky; top: 0; float: right; margin: -0.35rem -0.5rem 0 0.75rem; width: 1.9rem; height: 1.9rem; border: 1px solid var(--rule); border-radius: 50%; background: var(--bg); color: var(--text); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.tl-pop.as-window .tl-pop-close:hover { border-color: var(--text); }
+.tl-pop.as-window.as-overlay { width: min(24rem, calc(100vw - 2.5rem)); box-shadow: 0 12px 36px rgba(0,0,0,0.16); }
+@media (max-width: 600px) { .tl-pop.as-window { left: 0.75rem; top: 4.75rem; max-height: calc(100vh - 6rem); } }
