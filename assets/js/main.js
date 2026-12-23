@@ -1983,14 +1983,13 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   }
 })();
 
-/* On narrow screens the search sits above the map, so the full-screen button follows its height */
+/* In full screen the search moves into the map, and returns to the legend row afterwards */
 (function () {
-  var s = document.querySelector(".map-shell > .map-search"), b = document.querySelector(".map-shell > .map-fs");
-  if (!s || !b || !window.ResizeObserver) return;
-  var mq = window.matchMedia("(max-width: 640px)");
-  function fit() { b.style.top = mq.matches && !b.closest(".is-full") ? (s.offsetHeight + 16) + "px" : ""; }
-  new ResizeObserver(fit).observe(s);
-  if (mq.addEventListener) mq.addEventListener("change", fit);
-  document.addEventListener("fullscreenchange", fit);
-  fit();
+  var shell = document.querySelector(".map-shell"), s = document.querySelector(".map-search"), head = document.querySelector(".map-head");
+  if (!shell || !s || !head) return;
+  new MutationObserver(function () {
+    var full = shell.classList.contains("is-full");
+    if (full && s.parentNode !== shell) shell.insertBefore(s, shell.firstChild);
+    else if (!full && s.parentNode !== head) head.appendChild(s);
+  }).observe(shell, { attributes: true, attributeFilter: ["class"] });
 })();
