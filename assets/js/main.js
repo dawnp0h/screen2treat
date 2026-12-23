@@ -1735,17 +1735,17 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   });
 })();
 
-/* Map table toggle on the legend row */
+/* Map table opens in its own window */
 (function () {
   var btn = document.querySelector(".map-table-btn"), d = document.getElementById("map-table");
   if (!btn || !d) return;
-  function sync() { btn.setAttribute("aria-expanded", d.open ? "true" : "false"); btn.textContent = d.open ? "Hide Table" : "View as Table"; }
-  btn.addEventListener("click", function () {
-    d.open = !d.open; sync();
-    if (d.open) { var t = d.querySelector("table"); if (t) t.scrollIntoView({ block: "nearest", behavior: document.documentElement.getAttribute("data-motion") === "reduced" ? "instant" : "smooth" }); }
-  });
-  d.addEventListener("toggle", sync);
-  sync();
+  var close = d.querySelector(".md-close");
+  function open() { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); btn.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("map-full-lock"); }
+  function shut() { if (d.close) d.close(); else d.removeAttribute("open"); }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); open(); });
+  if (close) close.addEventListener("click", shut);
+  d.addEventListener("click", function (e) { if (e.target === d) shut(); });
+  d.addEventListener("close", function () { btn.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("map-full-lock"); btn.focus(); });
 })();
 
 /* Map full screen */
@@ -1775,4 +1775,76 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   document.addEventListener("webkitfullscreenchange", sync);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shell.classList.contains("map-full")) exit(); });
   sync();
+})();
+
+/* Map country search, grouped by WHO region */
+(function () {
+  var q = document.getElementById("map-q"), list = document.getElementById("map-q-list");
+  var wrap = document.querySelector(".map-wrap"), tip = wrap && wrap.querySelector(".map-tip");
+  if (!q || !list || !wrap) return;
+  var ORDER = ["African Region", "Region of the Americas", "Eastern Mediterranean Region", "European Region", "South-East Asia Region", "Western Pacific Region"];
+  var norm = function (t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  var data = [].map.call(document.querySelectorAll("#map-table tbody tr"), function (tr) {
+    var td = tr.querySelectorAll("td");
+    return { n: td[0].textContent, v: td[1].textContent, r: td[2].textContent, region: tr.getAttribute("data-r") };
+  });
+  var paths = {};
+  wrap.querySelectorAll("path[data-n]").forEach(function (p) { paths[p.getAttribute("data-n")] = p; });
+  var opts = [], active = -1, sel = null;
+  function render(f) {
+    list.innerHTML = ""; opts = []; active = -1;
+    var nf = norm(f.trim());
+    ORDER.forEach(function (rg, gi) {
+      var items = data.filter(function (d) { return d.region === rg && (!nf || norm(d.n).indexOf(nf) !== -1); });
+      if (!items.length) return;
+      var h = document.createElement("li"); h.className = "ms-group"; h.setAttribute("role", "presentation");
+      h.textContent = "WHO " + rg; list.appendChild(h);
+      items.forEach(function (d) {
+        var li = document.createElement("li"); li.className = "ms-opt"; li.setAttribute("role", "option");
+        li.id = "ms-o-" + opts.length;
+        var a = document.createElement("span"); a.textContent = d.n;
+        var b = document.createElement("span"); b.className = "ms-v"; b.textContent = d.v + "%";
+        li.appendChild(a); li.appendChild(b);
+        li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(d); });
+        list.appendChild(li); opts.push({ el: li, d: d });
+      });
+    });
+    if (!opts.length) { var e = document.createElement("li"); e.className = "ms-none"; e.textContent = "No matching country"; list.appendChild(e); }
+  }
+  function open() { render(q.value); list.hidden = false; q.setAttribute("aria-expanded", "true"); }
+  function close() { list.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); }
+  function move(k) {
+    if (!opts.length) return;
+    if (active >= 0) opts[active].el.classList.remove("is-active");
+    active = (active + k + opts.length) % opts.length;
+    var o = opts[active].el; o.classList.add("is-active"); q.setAttribute("aria-activedescendant", o.id);
+    o.scrollIntoView({ block: "nearest" });
+  }
+  function pick(d) {
+    q.value = d.n; close();
+    if (sel) sel.classList.remove("on", "sel");
+    var p = paths[d.n];
+    tip.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = d.n;
+    var s = document.createElement("span"); s.textContent = d.v + "% (" + d.r + ")" + (p ? "" : ", not visible at this map scale");
+    tip.appendChild(b); tip.appendChild(s); tip.hidden = false;
+    var wr = wrap.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, x, y;
+    if (p) {
+      sel = p; p.classList.add("on", "sel");
+      var pr = p.getBoundingClientRect(); x = pr.left + pr.width / 2 - wr.left; y = pr.top + pr.height / 2 - wr.top;
+    } else { sel = null; x = wr.width / 2; y = th + 24; }
+    tip.style.left = Math.min(Math.max(x - tw / 2, 0), wr.width - tw) + "px";
+    tip.style.top = Math.max(y - th - 12, 0) + "px";
+  }
+  q.addEventListener("focus", open);
+  q.addEventListener("click", open);
+  q.addEventListener("input", function () { open(); });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) open(); move(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+    else if (e.key === "Enter") { if (active >= 0) { e.preventDefault(); pick(opts[active].d); } else if (opts.length === 1) { e.preventDefault(); pick(opts[0].d); } }
+    else if (e.key === "Escape") { close(); }
+  });
+  q.addEventListener("blur", function () { setTimeout(close, 120); });
+  q.addEventListener("search", function () { if (!q.value && sel) { sel.classList.remove("on", "sel"); sel = null; tip.hidden = true; } });
 })();
