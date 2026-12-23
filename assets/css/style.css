@@ -1979,3 +1979,6 @@ main .ground-body .pathway-h { font-family: var(--serif); font-weight: 500; colo
 .comp-tl::after { content: ""; position: absolute; right: 0; top: 50%; width: 0; height: 0; border-left: 8px solid var(--text); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; transform: translateY(-4px); }
 @media (max-width: 640px) { .comp-tl::after { display: none; } .comp-fig { margin-top: 1rem; } }
 main p.fig-label.comp-fig { margin-bottom: 4rem !important; }
+.comp-tl li:nth-child(5) .cl-t { width: 150%; }
+@media (max-width: 640px) { .comp-tl .cl-t br { display: none; } .comp-tl li:nth-child(5) .cl-t { width: auto; } }
+#pathway-timeline::before { width: 2px; left: 13px; background: var(--text); }
