@@ -2001,15 +2001,30 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   if (!shell || !head) return;
   var wrap = shell.querySelector(".map-wrap"), lists = [document.getElementById("map-q-list"), document.getElementById("map-band")].filter(Boolean);
   var mq = window.matchMedia("(max-width: 760px)");
+  var vis = true;
   function fit() {
-    var open = lists.some(function (l) { return !l.hidden; });
-    fig.classList.toggle("ms-open", open && !mq.matches);
+    var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var full = shell.classList.contains("is-full");
+    var r = wrap.getBoundingClientRect(), room = (window.innerWidth - r.right) / z - 1.25 * rem - 16;
+    var mode = mq.matches ? "flow" : room >= 180 ? "win" : full ? "over" : "flow";
+    var hb = document.querySelector(".site-header"), top = full ? 0.9 * rem + 2.6 * rem : (hb ? hb.getBoundingClientRect().bottom / z : 0) + 0.75 * rem;
+    if (full) { var hd = head.getBoundingClientRect(); top = hd.bottom / z + 0.5 * rem; }
     lists.forEach(function (l) {
-      if (l.hidden || mq.matches) { l.style.maxHeight = ""; return; }
-      var top = l.getBoundingClientRect().top, bottom = wrap.getBoundingClientRect().bottom;
-      l.style.maxHeight = Math.max(bottom - top, 180) + "px";
+      if (!l._home) l._home = l.parentNode;
+      if (mode === "win" && !full) { if (l.parentNode !== document.body) document.body.appendChild(l); }
+      else if (l.parentNode !== l._home) { var ref = l.id === "map-q-list" ? l._home.querySelector("#map-band") : null; l._home.insertBefore(l, ref); }
+      l.classList.remove("ms-win", "ms-over");
+      l.style.width = ""; l.style.top = ""; l.style.maxHeight = "";
+      if (mode === "flow") return;
+      l.classList.add(mode === "win" ? "ms-win" : "ms-over");
+      l.style.width = Math.min(mode === "win" ? room : 320, 320) + "px";
+      l.style.top = top + "px";
+      l.style.maxHeight = "calc(100vh - " + (top + 1.25 * rem) + "px)";
+      if (l.id === "map-band" && !full && !vis) l.style.visibility = "hidden"; else l.style.visibility = "";
     });
   }
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; fit(); }).observe(fig);
   function refit() { fit(); setTimeout(fit, 260); }
   lists.forEach(function (l) { new MutationObserver(refit).observe(l, { attributes: true, attributeFilter: ["hidden"] }); });
   new MutationObserver(function () {
