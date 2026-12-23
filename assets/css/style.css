@@ -2149,3 +2149,9 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 /* Search text matches the legend */
 .map-search input { font-family: var(--sans); font-size: 0.75rem; }
 .map-search input::placeholder { font-style: normal; color: var(--muted); opacity: 1; }
+/* Smaller search bar, italic placeholder */
+.map-search input::placeholder { font-style: italic; }
+.map-head .map-search { flex: 0 0 8rem; }
+.map-search input { height: 1.65rem; padding-left: 1.6rem; border-radius: 5px; }
+.map-search .ms-ico { top: 0.825rem; left: 0.5rem; width: 0.8rem; height: 0.8rem; }
+@media (max-width: 760px) { .map-head .map-search { flex: 1 1 100%; } }
