@@ -1704,3 +1704,33 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); });
   });
 })();
+
+/* Figure 1 numbers jump to the matching pathway component, opening its interventions and pop-up */
+(function () {
+  var tl = document.getElementById("pathway-timeline");
+  if (!tl) return;
+  var items = tl.querySelectorAll(":scope > li");
+  document.querySelectorAll(".comp-tl li").forEach(function (li, i) {
+    var n = li.querySelector(".cl-n"), t = items[i];
+    if (!n || !t) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cl-n cl-btn"; b.textContent = n.textContent;
+    var label = li.querySelector(".cl-t");
+    b.setAttribute("aria-label", "Go to component " + (i + 1) + (label ? ", " + label.textContent.replace(/\s+/g, " ").trim() : ""));
+    n.replaceWith(b);
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (tl.classList.contains("tl-folded")) {
+        var fb = document.querySelector('button.tl-more[data-fold="pathway-timeline"]');
+        if (fb) fb.click(); else tl.classList.remove("tl-folded");
+      }
+      t.querySelectorAll("details.tl-more").forEach(function (d) { d.open = true; });
+      var h = document.querySelector(".site-header");
+      var y = t.getBoundingClientRect().top + window.pageYOffset - (h ? h.getBoundingClientRect().height : 0) - 24;
+      var reduce = document.documentElement.getAttribute("data-motion") === "reduced";
+      window.scrollTo({ top: y, behavior: reduce ? "instant" : "smooth" });
+      var nb = t.querySelector("button.tl-num");
+      setTimeout(function () { if (nb && nb.getAttribute("aria-expanded") !== "true") nb.click(); }, reduce ? 0 : 550);
+    });
+  });
+})();

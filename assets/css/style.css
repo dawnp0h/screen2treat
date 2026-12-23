@@ -1989,3 +1989,7 @@ main p.fig-label.comp-fig { margin-bottom: 4rem !important; }
 .comp-tl li::after { width: 2px; margin-left: -1px; background: var(--text); }
 .comp-tl::before { height: 2px; margin-top: -1px; background: var(--text); }
 .comp-tl::after { border-left-width: 9px; border-top-width: 5px; border-bottom-width: 5px; transform: translateY(-5px); }
+.comp-tl .cl-btn { font: inherit; font-size: 0.78rem; padding: 0; margin: 0; cursor: pointer; line-height: 1; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.comp-tl .cl-btn:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--text); }
+.comp-tl .cl-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+@media (max-width: 640px) { .comp-tl .cl-btn { font-size: 0.75rem; } }
