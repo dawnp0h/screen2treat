@@ -1836,6 +1836,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     tip.style.left = Math.min(Math.max(x - tw / 2, 0), wr.width - tw) + "px";
     tip.style.top = Math.max(y - th - 12, 0) + "px";
   }
+  window.__mapPick = function (d, keep) { if (keep) { var v = q.value; pick(d); q.value = v; } else pick(d); };
   q.addEventListener("focus", open);
   q.addEventListener("click", open);
   q.addEventListener("input", function () { open(); });
@@ -1847,4 +1848,149 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   });
   q.addEventListener("blur", function () { setTimeout(close, 120); });
   q.addEventListener("search", function () { if (!q.value && sel) { sel.classList.remove("on", "sel"); sel = null; tip.hidden = true; } });
+})();
+
+/* Legend filter: show one coverage band, label it on the map and list it on the right */
+(function () {
+  var legend = document.querySelector(".map-head .map-legend"), panel = document.getElementById("map-band");
+  var wrap = document.querySelector(".map-wrap"), svg = wrap && wrap.querySelector("svg.map-svg");
+  var q = document.getElementById("map-q"), qlist = document.getElementById("map-q-list");
+  if (!legend || !panel || !svg) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var ORDER = ["African Region", "Region of the Americas", "Eastern Mediterranean Region", "European Region", "South-East Asia Region", "Western Pacific Region"];
+  var title = panel.querySelector(".mb-title"), items = panel.querySelector(".mb-items"), note = panel.querySelector(".mb-note");
+  var band = function (v) { return v < 10 ? "mb1" : v < 50 ? "mb2" : v < 70 ? "mb3" : "mb4"; };
+  var data = [].map.call(document.querySelectorAll("#map-table tbody tr"), function (tr) {
+    var td = tr.querySelectorAll("td");
+    return { n: td[0].textContent, v: td[1].textContent, r: td[2].textContent, region: tr.getAttribute("data-r"), b: band(parseFloat(td[1].textContent)) };
+  });
+  var paths = {};
+  wrap.querySelectorAll(".map-countries path[data-n]").forEach(function (p) {
+    paths[p.getAttribute("data-n")] = p;
+    var m = (p.getAttribute("class") || "").match(/mb\d/);
+    if (m && m[0] === "mb0") data.push({ n: p.getAttribute("data-n"), v: null, region: null, b: "mb0" });
+  });
+  /* Largest ring of each country gives the label anchor */
+  var geo = {};
+  function anchor(p) {
+    var n = p.getAttribute("data-n");
+    if (geo[n]) return geo[n];
+    var best = null;
+    p.getAttribute("d").split("M").forEach(function (s) {
+      if (!s) return;
+      var pts = s.replace(/Z/g, "").split("L").map(function (c) { var a = c.split(","); return [+a[0], +a[1]]; });
+      var A = 0, cx = 0, cy = 0;
+      for (var i = 0; i < pts.length; i++) {
+        var a = pts[i], b = pts[(i + 1) % pts.length], f = a[0] * b[1] - b[0] * a[1];
+        A += f; cx += (a[0] + b[0]) * f; cy += (a[1] + b[1]) * f;
+      }
+      if (!A) return;
+      var g = { a: Math.abs(A / 2), x: cx / (3 * A), y: cy / (3 * A) };
+      if (!best || g.a > best.a) best = g;
+    });
+    return (geo[n] = best);
+  }
+  var layer = document.createElementNS(NS, "g"); layer.setAttribute("class", "map-labels"); layer.setAttribute("aria-hidden", "true");
+  var annot = svg.querySelector(".map-annot");
+  svg.insertBefore(layer, annot || null);
+  var FS = 9.5, VW = 960, VH = 372, cur = null, extra = [];
+  var blocked = [[0, 250, 120, 372], [0, 0, 50, 45], [830, 340, 960, 372]];
+  function hit(r, list) { return list.some(function (o) { return r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]; }); }
+  function label(sel) {
+    layer.innerHTML = "";
+    var placed = blocked.concat(extra), shown = 0;
+    sel.map(function (d) { return { d: d, g: paths[d.n] && anchor(paths[d.n]) }; })
+      .filter(function (o) { return o.g; })
+      .sort(function (a, b) { return b.g.a - a.g.a; })
+      .forEach(function (o) {
+        var g = o.g, w = o.d.n.length * FS * 0.56 + 4, h = FS + 2, L = 11;
+        var cand = [[0, -1], [0, 1], [1, 0], [-1, 0], [1, -1], [-1, -1], [1, 1], [-1, 1]];
+        for (var i = 0; i < cand.length; i++) {
+          var dx = cand[i][0], dy = cand[i][1], ex = g.x + dx * L, ey = g.y + dy * L;
+          var tx = dx > 0 ? ex + 2 : dx < 0 ? ex - 2 - w : ex - w / 2;
+          var ty = dy < 0 ? ey - h : dy > 0 ? ey : ey - h / 2;
+          var r = [tx, ty, tx + w, ty + h];
+          if (r[0] < 2 || r[2] > VW - 2 || r[1] < 2 || r[3] > VH - 2 || hit(r, placed)) continue;
+          placed.push(r, [g.x - 2, g.y - 2, g.x + 2, g.y + 2]);
+          var ln = document.createElementNS(NS, "line");
+          ln.setAttribute("x1", g.x); ln.setAttribute("y1", g.y); ln.setAttribute("x2", ex); ln.setAttribute("y2", ey);
+          var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", g.x); c.setAttribute("cy", g.y); c.setAttribute("r", 1.6);
+          var t = document.createElementNS(NS, "text"); t.textContent = o.d.n;
+          t.setAttribute("x", tx + 2); t.setAttribute("y", ty + FS);
+          layer.appendChild(ln); layer.appendChild(c); layer.appendChild(t); shown++;
+          return;
+        }
+      });
+    return shown;
+  }
+  function list(sel, lab) {
+    items.innerHTML = "";
+    var groups = ORDER.concat([null]);
+    groups.forEach(function (rg) {
+      var g = sel.filter(function (d) { return d.region === rg; }).sort(function (a, b) { return a.n.localeCompare(b.n); });
+      if (!g.length) return;
+      var h = document.createElement("li"); h.className = "ms-group"; h.textContent = rg ? "WHO " + rg : "Not assessed"; items.appendChild(h);
+      g.forEach(function (d) {
+        var li = document.createElement("li"); li.className = "ms-opt"; li.tabIndex = 0;
+        var a = document.createElement("span"); a.textContent = d.n;
+        var b = document.createElement("span"); b.className = "ms-v"; b.textContent = d.v === null ? "No data" : d.v + "%";
+        li.appendChild(a); li.appendChild(b);
+        var go = function () { if (window.__mapPick && d.v !== null) window.__mapPick(d, true); };
+        li.addEventListener("click", go);
+        li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+        items.appendChild(li);
+      });
+    });
+    note.hidden = lab >= sel.length;
+  }
+  var btns = [];
+  legend.querySelectorAll("li").forEach(function (li) {
+    var sw = li.querySelector(".map-sw"), m = sw && (sw.getAttribute("class") || "").match(/mb\d/);
+    if (!m) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "ml-btn"; b.setAttribute("aria-pressed", "false");
+    b.dataset.band = m[0]; b.dataset.label = li.textContent.trim();
+    while (li.firstChild) b.appendChild(li.firstChild);
+    li.appendChild(b); btns.push(b);
+    b.addEventListener("click", function (e) { e.stopPropagation(); cur === b.dataset.band ? clear() : set(b); });
+  });
+  function set(b) {
+    cur = b.dataset.band;
+    btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    var sel = data.filter(function (d) { return d.b === cur; });
+    wrap.classList.add("band-on");
+    Object.keys(paths).forEach(function (n) { paths[n].classList.remove("in-band"); });
+    sel.forEach(function (d) { if (paths[d.n]) paths[d.n].classList.add("in-band"); });
+    if (qlist) qlist.hidden = true;
+    panel.hidden = false; panel.scrollTop = 0;
+    var sr = svg.getBoundingClientRect(), k = VW / sr.width;
+    panel.style.maxHeight = Math.max(sr.bottom - panel.getBoundingClientRect().top - 8, 160) + "px";
+    var pr = panel.getBoundingClientRect(), sb = panel.parentNode.getBoundingClientRect();
+    extra = [[(Math.min(pr.left, sb.left) - sr.left) * k - 4, 0, VW, Math.min((pr.bottom - sr.top) * k + 4, VH)]];
+    var lab = label(sel);
+    title.textContent = b.dataset.label + ", " + sel.length + (sel.length === 1 ? " country or area" : " countries and areas");
+    list(sel, lab);
+  }
+  function clear() {
+    cur = null; btns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    wrap.classList.remove("band-on"); layer.innerHTML = ""; panel.hidden = true;
+    Object.keys(paths).forEach(function (n) { paths[n].classList.remove("in-band"); });
+  }
+  panel.querySelector(".mb-close").addEventListener("click", clear);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur && !document.querySelector("dialog[open]")) clear(); });
+  if (q) {
+    q.addEventListener("focus", function () { panel.hidden = true; });
+    q.addEventListener("blur", function () { setTimeout(function () { if (cur && qlist.hidden) panel.hidden = false; }, 160); });
+  }
+})();
+
+/* On narrow screens the search sits above the map, so the full-screen button follows its height */
+(function () {
+  var s = document.querySelector(".map-shell > .map-search"), b = document.querySelector(".map-shell > .map-fs");
+  if (!s || !b || !window.ResizeObserver) return;
+  var mq = window.matchMedia("(max-width: 640px)");
+  function fit() { b.style.top = mq.matches && !b.closest(".is-full") ? (s.offsetHeight + 16) + "px" : ""; }
+  new ResizeObserver(fit).observe(s);
+  if (mq.addEventListener) mq.addEventListener("change", fit);
+  document.addEventListener("fullscreenchange", fit);
+  fit();
 })();
