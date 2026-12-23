@@ -1734,3 +1734,16 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     });
   });
 })();
+
+/* Map table toggle on the legend row */
+(function () {
+  var btn = document.querySelector(".map-table-btn"), d = document.getElementById("map-table");
+  if (!btn || !d) return;
+  function sync() { btn.setAttribute("aria-expanded", d.open ? "true" : "false"); btn.textContent = d.open ? "Hide Table" : "View as Table"; }
+  btn.addEventListener("click", function () {
+    d.open = !d.open; sync();
+    if (d.open) { var t = d.querySelector("table"); if (t) t.scrollIntoView({ block: "nearest", behavior: document.documentElement.getAttribute("data-motion") === "reduced" ? "instant" : "smooth" }); }
+  });
+  d.addEventListener("toggle", sync);
+  sync();
+})();
