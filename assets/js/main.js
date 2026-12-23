@@ -1906,11 +1906,11 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     }).filter(function (o) { return o.g; });
     items.forEach(function (o) { dots.push([o.g.x - 2, o.g.y - 2, o.g.x + 2, o.g.y + 2]); });
     items.sort(function (a, b) { return b.g.a - a.g.a; });
-    var R = [11, 18, 27, 38, 52, 68, 86, 108, 140, 180, 230, 290], ANG = [];
+    var R = [11, 17, 24], ANG = [];
     for (var k = 0; k < 16; k++) ANG.push(-Math.PI / 2 + k * Math.PI / 8);
     function overlap(r, list) { var s = 0; list.forEach(function (o) { var w = Math.min(r[2], o[2]) - Math.max(r[0], o[0]), h = Math.min(r[3], o[3]) - Math.max(r[1], o[1]); if (w > 0 && h > 0) s += w * h; }); return s; }
     items.forEach(function (o) {
-      var g = o.g, w = o.d.n.length * FS * 0.56 + 4, h = FS + 2, best = null;
+      var g = o.g, w = o.d.n.length * FS * 0.62 + 4, h = FS + 2, best = null;
       for (var ri = 0; ri < R.length && !(best && best.s === 0); ri++) {
         for (var ai = 0; ai < ANG.length; ai++) {
           var dx = Math.cos(ANG[ai]), dy = Math.sin(ANG[ai]), ex = g.x + dx * R[ri], ey = g.y + dy * R[ri];
@@ -1919,7 +1919,8 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
           var r = [tx, ty, tx + w, ty + h];
           if (r[0] < 2 || r[2] > VW - 2 || r[1] < 2 || r[3] > VH - 2 || hit(r, hard)) continue;
           var sc = overlap(r, placed) * 4 + overlap(r, dots);
-          if (!best || sc < best.s) best = { s: sc, ex: ex, ey: ey, r: r };
+          if (sc > 0) continue;
+          if (!best) best = { s: sc, ex: ex, ey: ey, r: r };
           if (sc === 0) break;
         }
       }
@@ -1953,7 +1954,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
         items.appendChild(li);
       });
     });
-    note.hidden = !sel.some(function (d) { return !paths[d.n]; });
+    note.hidden = lab >= sel.length;
   }
   var btns = [];
   legend.querySelectorAll("li").forEach(function (li) {
@@ -1975,9 +1976,9 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     if (qlist) qlist.hidden = true;
     panel.hidden = false; panel.scrollTop = 0;
     var sr = svg.getBoundingClientRect(), k = VW / sr.width;
-    panel.style.maxHeight = Math.max(sr.bottom - panel.getBoundingClientRect().top - 8, 160) + "px";
+    if (window.__mapFit) window.__mapFit();
     var pr = panel.getBoundingClientRect(), sb = panel.parentNode.getBoundingClientRect();
-    extra = [[(Math.min(pr.left, sb.left) - sr.left) * k - 4, 0, VW, Math.min((pr.bottom - sr.top) * k + 4, VH)]];
+    extra = (panel.classList.contains("ms-over") && pr.left < sr.right && pr.right > sr.left && pr.top < sr.bottom && pr.bottom > sr.top) ? [[(pr.left - sr.left) * k - 4, 0, VW, Math.min((pr.bottom - sr.top) * k + 4, VH)]] : [];
     var lab = label(sel);
     title.textContent = b.dataset.label + ", " + sel.length + (sel.length === 1 ? " country or area" : " countries and areas");
     list(sel, lab);
@@ -2026,6 +2027,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   }
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; fit(); }).observe(fig);
   function refit() { fit(); setTimeout(fit, 260); }
+  window.__mapFit = fit;
   lists.forEach(function (l) { new MutationObserver(refit).observe(l, { attributes: true, attributeFilter: ["hidden"] }); });
   new MutationObserver(function () {
     var full = shell.classList.contains("is-full");

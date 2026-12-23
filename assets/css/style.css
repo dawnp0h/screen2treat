@@ -2146,3 +2146,6 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .map-search #map-band:not(.ms-win):not(.ms-over) { width: 100%; }
 .map-head { align-items: flex-start; }
 .map-head .map-legend { margin-top: 0.2rem; }
+/* Search text matches the legend */
+.map-search input { font-family: var(--sans); font-size: 0.75rem; }
+.map-search input::placeholder { font-style: normal; color: var(--muted); opacity: 1; }
