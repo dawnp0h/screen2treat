@@ -1507,17 +1507,21 @@ document.addEventListener("click", function (e) {
     p.classList.remove("at-left", "as-sheet", "as-inline", "as-window", "as-overlay");
     p.style.width = "";
     p._home = b;
-    if (p.parentNode !== document.body) document.body.appendChild(p);
-    p.classList.add("as-window");
     var side = sideRoom(b);
-    if (side >= 280) { p.style.width = Math.min(side, 400) + "px"; }
-    else { p.classList.add("as-overlay"); }
+    if (side >= 200) {
+      if (p.parentNode !== document.body) document.body.appendChild(p);
+      p.classList.add("as-window"); p.style.width = Math.min(side, 380) + "px";
+    } else {
+      var anchor = li.querySelector(".tl-text") || li.querySelector(".tl-title");
+      if (anchor && p.previousElementSibling !== anchor) anchor.insertAdjacentElement("afterend", p);
+      p.classList.add("as-inline");
+    }
   }
   function sideRoom(b) { var n = b.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; return (n.left - 1.25 * rem * z - 16 * z) / z; }
-  function roomy(b) { return sideRoom(b) >= 280; }
+  function roomy(b) { return sideRoom(b) >= 200; }
   document.querySelectorAll(".timeline .tl-pop").forEach(function (p) {
     new MutationObserver(function () {
-      if (!p.classList.contains("is-pinned") && !p.classList.contains("is-hover") && p._home && p.parentNode === document.body) {
+      if (!p.classList.contains("is-pinned") && !p.classList.contains("is-hover") && p._home && p.previousElementSibling !== p._home) {
         p._home.insertAdjacentElement("afterend", p);
       }
     }).observe(p, { attributes: true, attributeFilter: ["class"] });
