@@ -2004,3 +2004,19 @@ main p.fig-label.comp-fig { margin-bottom: 4rem !important; }
 .map-table-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 2px; }
 .map-table > summary { display: none; }
 .map-table { margin-top: 0; }
+
+/* Map full screen */
+.map-shell { position: relative; }
+.map-fs { position: absolute; top: 0.4rem; left: 0.4rem; z-index: 4; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
+.map-fs svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.map-fs:hover { border-color: var(--text); }
+.map-fs:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.map-fs .fs-close { display: none; }
+.map-shell.is-full .map-fs .fs-open { display: none; }
+.map-shell.is-full .map-fs .fs-close { display: block; }
+.map-shell:fullscreen, .map-shell:-webkit-full-screen { background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 3.5rem 2rem 2rem; }
+.map-shell.map-full { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 3.5rem 1rem 1rem; }
+.map-shell.is-full .map-wrap { width: 100%; max-width: calc((100vh - 6rem) * 960 / 372); }
+.map-shell.is-full .map-fs { top: 0.9rem; left: 0.9rem; }
+html.map-full-lock, html.map-full-lock body { overflow: hidden; }
+@media print { .map-fs { display: none; } }

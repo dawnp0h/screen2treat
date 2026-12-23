@@ -1747,3 +1747,32 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   d.addEventListener("toggle", sync);
   sync();
 })();
+
+/* Map full screen */
+(function () {
+  var shell = document.querySelector(".map-shell"), btn = shell && shell.querySelector(".map-fs");
+  if (!shell || !btn) return;
+  var native = !!(shell.requestFullscreen || shell.webkitRequestFullscreen);
+  function isFull() { return document.fullscreenElement === shell || document.webkitFullscreenElement === shell || shell.classList.contains("map-full"); }
+  function sync() {
+    var on = isFull();
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on ? "Exit full screen" : "View map in full screen");
+    shell.classList.toggle("is-full", on);
+  }
+  function enter() {
+    if (native) {
+      var r = shell.requestFullscreen ? shell.requestFullscreen() : shell.webkitRequestFullscreen();
+      if (r && r.catch) r.catch(function () { shell.classList.add("map-full"); document.documentElement.classList.add("map-full-lock"); sync(); });
+    } else { shell.classList.add("map-full"); document.documentElement.classList.add("map-full-lock"); sync(); }
+  }
+  function exit() {
+    if (shell.classList.contains("map-full")) { shell.classList.remove("map-full"); document.documentElement.classList.remove("map-full-lock"); sync(); return; }
+    if (document.exitFullscreen) document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); isFull() ? exit() : enter(); });
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("webkitfullscreenchange", sync);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shell.classList.contains("map-full")) exit(); });
+  sync();
+})();
