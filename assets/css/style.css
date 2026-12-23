@@ -1968,3 +1968,14 @@ main .ground-body .pathway-h { font-family: var(--serif); font-weight: 500; colo
   .comp-tl .cl-n { flex: none; width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
   .comp-tl .cl-t { font-size: 0.95rem; }
 }
+.comp-tl { --L: 0.7rem; }
+.comp-tl .cl-n { background: var(--text); color: var(--bg); border-color: var(--text); }
+.comp-fig { margin: -2.5rem 0 4.5rem; }
+.comp-tl .cl-t::before { content: none !important; }
+.timeline .tl-ai .tl-who::before { content: "Evidence · "; }
+.comp-tl { margin-bottom: 0.75rem !important; }
+.comp-fig { margin: 0 0 4.5rem; }
+.comp-tl::before { right: 0.5rem; }
+.comp-tl::after { content: ""; position: absolute; right: 0; top: 50%; width: 0; height: 0; border-left: 8px solid var(--text); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; transform: translateY(-4px); }
+@media (max-width: 640px) { .comp-tl::after { display: none; } .comp-fig { margin-top: 1rem; } }
+main p.fig-label.comp-fig { margin-bottom: 4rem !important; }
