@@ -1987,3 +1987,5 @@ main p.fig-label.comp-fig { margin-bottom: 4rem !important; }
 .timeline .tl-ai-list strong { font-weight: 600; color: var(--text); }
 .timeline .tl-sub-ai { text-transform: none; letter-spacing: 0.01em; font-size: 0.88rem; }
 .comp-tl li::after { width: 2px; margin-left: -1px; background: var(--text); }
+.comp-tl::before { height: 2px; margin-top: -1px; background: var(--text); }
+.comp-tl::after { border-left-width: 9px; border-top-width: 5px; border-bottom-width: 5px; transform: translateY(-5px); }
