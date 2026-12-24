@@ -2155,3 +2155,15 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .map-search input { height: 1.65rem; padding-left: 1.6rem; border-radius: 5px; }
 .map-search .ms-ico { top: 0.825rem; left: 0.5rem; width: 0.8rem; height: 0.8rem; }
 @media (max-width: 760px) { .map-head .map-search { flex: 1 1 100%; } }
+
+/* HPV testing vertical timeline */
+.hpv-tl { list-style: none; margin: 2.25rem 0 3rem; padding: 0; position: relative; }
+.hpv-tl::before { content: ""; position: absolute; left: 0.4375rem; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--text); }
+.hpv-tl > li { position: relative; padding: 0 0 2.5rem 2.5rem; }
+.hpv-tl > li:last-child { padding-bottom: 0; }
+.hpv-tl > li::before { content: ""; position: absolute; left: 0; top: 0.3rem; width: 0.9375rem; height: 0.9375rem; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px var(--bg); }
+.hpv-tl .htl-year { margin: 0 0 0.3rem; font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); line-height: 1.5; }
+.hpv-tl .htl-title { margin: 0 0 0.5rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+.hpv-tl .htl-text { margin: 0; color: var(--text); }
+@media print { .hpv-tl::before, .hpv-tl > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.hpv-tl > li:last-child::after { content: ""; position: absolute; left: 0.4375rem; top: 1.2rem; bottom: -0.6rem; width: 2px; background: var(--bg); }
