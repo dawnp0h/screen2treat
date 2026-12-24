@@ -10,6 +10,7 @@
     { href: "#objections", label: "Common objections" },
     { href: "#response", label: "Six Components" },
     { href: "#path", label: "WHO 90-70-90" },
+    { href: "#hpv-testing", label: "HPV Testing" },
     { href: "#evidence", label: "Latest evidence" },
     { href: "#resources", label: "Resources", rule: true },
     { href: "#get-involved", label: "Get involved" },
