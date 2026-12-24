@@ -2186,3 +2186,6 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 @media print { .hpv-tl .htl-pop[hidden] { display: block; position: static; box-shadow: none; border: 0; padding: 0.4rem 0 0; } .hpv-tl .htl-q { display: none; } }
 .hpv-tl .htl-title { display: block; }
 .hpv-tl .htl-q { margin-left: 0.45rem; vertical-align: 0.18em; }
+/* HPV timeline subheadings match pathway description text */
+.hpv-tl .htl-title { font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.7; letter-spacing: normal; color: var(--muted); }
+.hpv-tl .htl-q { vertical-align: 0.08em; }
