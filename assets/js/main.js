@@ -1579,21 +1579,24 @@ document.addEventListener("click", function (e) {
 })();
 document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("mouseleave", function () { p.classList.remove("is-hover"); }); });
 
-// ---------- Landing statement: both lines share one size, set so the second line fits on one line ----------
+// ---------- Landing statement: both lines share one size; the second line wraps to two lines at most ----------
 (function () {
   var h = document.querySelector(".statement");
   var top = h && h.querySelector("span:not(.quiet)"), q = h && h.querySelector(".quiet");
   if (!top || !q) return;
+  function lines(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = {}; Array.prototype.forEach.call(r.getClientRects(), function (x) { s[Math.round(x.top)] = 1; });
+    return Object.keys(s).length;
+  }
   function fit() {
-    q.style.fontSize = top.style.fontSize = ""; q.style.whiteSpace = "";
-    var c = h.clientWidth;
-    top.style.whiteSpace = q.style.whiteSpace = "nowrap";
-    top.style.width = q.style.width = "max-content";
-    var w1 = top.offsetWidth, w2 = q.offsetWidth;
-    top.style.whiteSpace = top.style.width = q.style.width = "";
-    if (!w1 || !w2) return;
-    var size = parseFloat(getComputedStyle(q).fontSize) * Math.min(w1, c) / w2;
-    q.style.fontSize = top.style.fontSize = (Math.floor(size * 10) / 10) + "px";
+    q.style.fontSize = top.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(q).fontSize);
+    for (var i = 0; i < 40; i++) {
+      q.style.fontSize = top.style.fontSize = size + "px";
+      if (lines(top) <= 1 && lines(q) <= 2) break;
+      size = Math.floor(size * 0.96 * 10) / 10;
+    }
   }
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);

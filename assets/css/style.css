@@ -2194,3 +2194,4 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .hpv-tl .htl-dot { top: calc((1.25rem - 0.9375rem) / 2); }
 .hpv-tl .htl-dot { top: calc((1.25rem - 0.9375rem) / 2 - 1px); }
 @media (max-width: 899px) { .hpv-tl .htl-dot { top: calc((1.25rem - 0.9375rem) / 2 + 0.75px); } }
+.statement .quiet { text-wrap: balance; }
