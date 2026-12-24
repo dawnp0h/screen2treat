@@ -2167,3 +2167,22 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .hpv-tl .htl-text { margin: 0; color: var(--text); }
 @media print { .hpv-tl::before, .hpv-tl > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 .hpv-tl > li:last-child::after { content: ""; position: absolute; left: 0.4375rem; top: 1.2rem; bottom: -0.6rem; width: 2px; background: var(--bg); }
+
+/* HPV timeline descriptions in pop-up boxes */
+.hpv-tl > li { padding-bottom: 2.25rem; }
+.hpv-tl > li::before { display: none; }
+.hpv-tl .htl-dot { position: absolute; left: 0; top: 0.3rem; width: 0.9375rem; height: 0.9375rem; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px var(--bg); cursor: help; z-index: 1; }
+.hpv-tl .htl-title { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0; }
+.hpv-tl .htl-t { cursor: help; }
+.hpv-tl .htl-q { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.2rem; height: 1.2rem; padding: 0; border: 1px solid var(--text); border-radius: 50%; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 0.7rem; font-weight: 600; line-height: 1; cursor: help; }
+.hpv-tl .htl-q:hover, .hpv-tl .htl-q[aria-expanded="true"] { background: var(--text); color: var(--bg); }
+.hpv-tl .htl-q:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.hpv-tl .htl-pop { position: absolute; z-index: 30; left: 2.5rem; top: calc(100% - 1.5rem); width: min(30rem, calc(100vw - 4.5rem)); padding: 0.95rem 1.05rem 1.05rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 34px rgba(0,0,0,0.12); }
+.hpv-tl .htl-pop[hidden] { display: none; }
+.hpv-tl .htl-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -1rem; height: 1rem; }
+.hpv-tl .htl-pop .htl-pop-title { margin: 0 0 0.45rem; font-family: var(--sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; color: var(--text); }
+.hpv-tl .htl-pop p { margin: 0; font-family: var(--sans); font-size: 0.85rem; line-height: 1.55; color: var(--muted); }
+.hpv-tl .htl-pop p.htl-pop-title { color: var(--text); }
+@media print { .hpv-tl .htl-pop[hidden] { display: block; position: static; box-shadow: none; border: 0; padding: 0.4rem 0 0; } .hpv-tl .htl-q { display: none; } }
+.hpv-tl .htl-title { display: block; }
+.hpv-tl .htl-q { margin-left: 0.45rem; vertical-align: 0.18em; }
