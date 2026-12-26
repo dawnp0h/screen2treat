@@ -1692,7 +1692,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     var tip = wrap.querySelector(".map-tip"), cur = null;
     function show(el, x, y) {
       if (cur && cur !== el) cur.classList.remove("on");
-      cur = el; el.classList.add("on");
+      cur = el; el.classList.add("on"); wrap.classList.add("hover-on");
       tip.innerHTML = "";
       var b = document.createElement("b"); b.textContent = el.getAttribute("data-n");
       var s = document.createElement("span"); s.textContent = el.getAttribute("data-v");
@@ -1702,7 +1702,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
       var top = y - r.top - th - 12; if (top < 0) top = y - r.top + 16;
       tip.style.left = left + "px"; tip.style.top = top + "px";
     }
-    function hide() { tip.hidden = true; if (cur) cur.classList.remove("on"); cur = null; }
+    function hide() { tip.hidden = true; if (cur) cur.classList.remove("on"); cur = null; wrap.classList.remove("hover-on"); if (window.__mapRetip) window.__mapRetip(); }
     wrap.addEventListener("pointermove", function (e) { var t = e.target.closest("path[data-n]"); if (t) show(t, e.clientX, e.clientY); else hide(); });
     wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
     document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); });
@@ -1781,7 +1781,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   sync();
 })();
 
-/* Map country search, grouped by WHO region */
+/* Map country search, grouped by WHO region; several countries can be selected, and the rest of the map dims */
 (function () {
   var q = document.getElementById("map-q"), list = document.getElementById("map-q-list");
   var wrap = document.querySelector(".map-wrap"), tip = wrap && wrap.querySelector(".map-tip");
@@ -1792,28 +1792,42 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     var td = tr.querySelectorAll("td");
     return { n: td[0].textContent, v: td[1].textContent, r: td[2].textContent, region: tr.getAttribute("data-r") };
   });
+  var byName = {}; data.forEach(function (d) { byName[d.n] = d; });
   var paths = {};
   wrap.querySelectorAll("path[data-n]").forEach(function (p) { paths[p.getAttribute("data-n")] = p; });
-  var opts = [], active = -1, sel = null;
+  var opts = [], active = -1, chosen = [], PH = q.getAttribute("placeholder") || "";
+  list.setAttribute("aria-multiselectable", "true");
+  function isOn(n) { return chosen.indexOf(n) !== -1; }
   function render(f) {
+    var keep = list.scrollTop;
     list.innerHTML = ""; opts = []; active = -1;
+    if (chosen.length) {
+      var top = document.createElement("li"); top.className = "ms-top"; top.setAttribute("role", "presentation");
+      var c = document.createElement("span"); c.textContent = chosen.length + (chosen.length === 1 ? " country selected" : " countries selected");
+      var x = document.createElement("button"); x.type = "button"; x.className = "ms-clear"; x.textContent = "Clear";
+      x.addEventListener("mousedown", function (e) { e.preventDefault(); clearAll(); render(q.value); });
+      top.appendChild(c); top.appendChild(x); list.appendChild(top);
+    }
     var nf = norm(f.trim());
-    ORDER.forEach(function (rg, gi) {
+    ORDER.forEach(function (rg) {
       var items = data.filter(function (d) { return d.region === rg && (!nf || norm(d.n).indexOf(nf) !== -1); });
       if (!items.length) return;
       var h = document.createElement("li"); h.className = "ms-group"; h.setAttribute("role", "presentation");
       h.textContent = "WHO " + rg; list.appendChild(h);
       items.forEach(function (d) {
-        var li = document.createElement("li"); li.className = "ms-opt"; li.setAttribute("role", "option");
+        var li = document.createElement("li"); li.className = "ms-opt" + (isOn(d.n) ? " is-on" : ""); li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", isOn(d.n) ? "true" : "false");
         li.id = "ms-o-" + opts.length;
-        var a = document.createElement("span"); a.textContent = d.n;
+        var k = document.createElement("span"); k.className = "ms-chk"; k.setAttribute("aria-hidden", "true");
+        var a = document.createElement("span"); a.className = "ms-n"; a.textContent = d.n;
         var b = document.createElement("span"); b.className = "ms-v"; b.textContent = d.v + "%";
-        li.appendChild(a); li.appendChild(b);
-        li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(d); });
+        li.appendChild(k); li.appendChild(a); li.appendChild(b);
+        li.addEventListener("mousedown", function (e) { e.preventDefault(); toggle(d); });
         list.appendChild(li); opts.push({ el: li, d: d });
       });
     });
     if (!opts.length) { var e = document.createElement("li"); e.className = "ms-none"; e.textContent = "No matching country"; list.appendChild(e); }
+    list.scrollTop = keep;
   }
   function open() { render(q.value); list.hidden = false; q.setAttribute("aria-expanded", "true"); }
   function close() { list.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); }
@@ -1824,34 +1838,47 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     var o = opts[active].el; o.classList.add("is-active"); q.setAttribute("aria-activedescendant", o.id);
     o.scrollIntoView({ block: "nearest" });
   }
-  function pick(d) {
-    q.value = d.n; close();
-    if (sel) sel.classList.remove("on", "sel");
+  function showTip(d) {
     var p = paths[d.n];
     tip.innerHTML = "";
     var b = document.createElement("b"); b.textContent = d.n;
     var s = document.createElement("span"); s.textContent = d.v + "% (" + d.r + ")" + (p ? "" : ", not visible at this map scale");
     tip.appendChild(b); tip.appendChild(s); tip.hidden = false;
     var wr = wrap.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, x, y;
-    if (p) {
-      sel = p; p.classList.add("on", "sel");
-      var pr = p.getBoundingClientRect(); x = pr.left + pr.width / 2 - wr.left; y = pr.top + pr.height / 2 - wr.top;
-    } else { sel = null; x = wr.width / 2; y = th + 24; }
+    if (p) { var pr = p.getBoundingClientRect(); x = pr.left + pr.width / 2 - wr.left; y = pr.top + pr.height / 2 - wr.top; }
+    else { x = wr.width / 2; y = th + 24; }
     tip.style.left = Math.min(Math.max(x - tw / 2, 0), wr.width - tw) + "px";
     tip.style.top = Math.max(y - th - 12, 0) + "px";
   }
-  window.__mapPick = function (d, keep) { if (keep) { var v = q.value; pick(d); q.value = v; } else pick(d); };
+  function sync(last) {
+    Object.keys(paths).forEach(function (n) { paths[n].classList.toggle("chosen", isOn(n)); });
+    wrap.classList.toggle("pick-on", chosen.length > 0);
+    q.setAttribute("placeholder", chosen.length ? chosen.length + " selected" : PH);
+    if (last && isOn(last.n)) showTip(last);
+    else if (chosen.length) showTip(byName[chosen[chosen.length - 1]]);
+    else tip.hidden = true;
+  }
+  function toggle(d, only) {
+    var i = chosen.indexOf(d.n);
+    if (only) { if (i === -1) chosen.push(d.n); }
+    else if (i === -1) chosen.push(d.n); else chosen.splice(i, 1);
+    sync(d);
+    if (!list.hidden) render(q.value);
+  }
+  function clearAll() { chosen = []; sync(); }
+  window.__mapPick = function (d) { toggle(d, true); };
+  window.__mapClearPick = clearAll;
+  window.__mapRetip = function () { if (chosen.length) showTip(byName[chosen[chosen.length - 1]]); };
   q.addEventListener("focus", open);
   q.addEventListener("click", open);
   q.addEventListener("input", function () { open(); });
   q.addEventListener("keydown", function (e) {
     if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) open(); move(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
-    else if (e.key === "Enter") { if (active >= 0) { e.preventDefault(); pick(opts[active].d); } else if (opts.length === 1) { e.preventDefault(); pick(opts[0].d); } }
-    else if (e.key === "Escape") { close(); }
+    else if (e.key === "Enter") { if (active >= 0) { e.preventDefault(); var a = active; toggle(opts[a].d); if (opts[a]) { active = a; opts[a].el.classList.add("is-active"); q.setAttribute("aria-activedescendant", opts[a].el.id); } } else if (opts.length === 1) { e.preventDefault(); toggle(opts[0].d); } }
+    else if (e.key === "Escape") { if (!list.hidden) close(); else if (chosen.length) clearAll(); }
   });
   q.addEventListener("blur", function () { setTimeout(close, 120); });
-  q.addEventListener("search", function () { if (!q.value && sel) { sel.classList.remove("on", "sel"); sel = null; tip.hidden = true; } });
 })();
 
 /* Legend filter: show one coverage band, label it on the map and list it on the right */
