@@ -2092,3 +2092,25 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   document.addEventListener("click", function (e) { lis.forEach(function (li) { if (li._pin && !li.contains(e.target)) close(li); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") lis.forEach(close); });
 })();
+
+/* Figure 7, hovering the within-goal (green) side dims the above-goal (red) side, and the reverse */
+(function () {
+  document.querySelectorAll(".goal-chart").forEach(function (fig) {
+    var track = fig.querySelector(".gc-track"), ok = fig.querySelector(".gc-ok"), over = fig.querySelector(".gc-over");
+    var keys = fig.querySelectorAll(".gc-key > span");
+    if (!track || !ok || !over) return;
+    function set(m) { if (m) fig.classList.add("ready"); fig.classList.toggle("hl-ok", m === "ok"); fig.classList.toggle("hl-over", m === "over"); }
+    track.addEventListener("pointermove", function (e) {
+      var r = track.getBoundingClientRect(), x = e.clientX;
+      var o = ok.getBoundingClientRect(), v = over.getBoundingClientRect();
+      set(x >= r.left && x <= o.right ? "ok" : x > o.right && x <= v.right ? "over" : null);
+    });
+    track.addEventListener("pointerleave", function () { set(null); });
+    keys.forEach(function (k) {
+      var m = k.querySelector(".k-ok") ? "ok" : k.querySelector(".k-over") ? "over" : null;
+      if (!m) return;
+      k.addEventListener("pointerenter", function () { set(m); });
+      k.addEventListener("pointerleave", function () { set(null); });
+    });
+  });
+})();

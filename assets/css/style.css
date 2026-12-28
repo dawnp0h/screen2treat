@@ -2214,3 +2214,13 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .ms-list .ms-opt.is-on .ms-n { color: var(--text); font-weight: 500; }
 .ms-list .ms-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.85rem; background: var(--bg); border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 0.72rem; color: var(--text); }
 .ms-list .ms-clear { border: 0; background: none; padding: 0; font: inherit; color: var(--text); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+/* Figure 7 hover, the other side dims */
+.goal-chart.ready .gc-ok, .goal-chart.ready .gc-over, .goal-chart.ready .gc-now { transition: opacity 0.2s ease; }
+.goal-chart .gc-zone, .goal-chart .gc-key > span { transition: opacity 0.2s ease; }
+.goal-chart .gc-key > span { cursor: default; }
+.goal-chart .gc-track { cursor: default; }
+.goal-chart.play.hl-ok .gc-over, .goal-chart.play.hl-ok .gc-now { opacity: 0.22; }
+.goal-chart.hl-ok .gc-key > span:has(.k-over) { opacity: 0.35; }
+.goal-chart.play.hl-over .gc-ok, .goal-chart.hl-over .gc-zone { opacity: 0.22; }
+.goal-chart.hl-over .gc-key > span:has(.k-ok) { opacity: 0.35; }
