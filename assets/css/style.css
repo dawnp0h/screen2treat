@@ -2228,3 +2228,7 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 /* Figure 5, hovering one pillar dims the other two */
 .target-row > li { transition: opacity 0.2s ease; }
 .target-row:has(> li:hover) > li:not(:hover) { opacity: 0.25; }
+
+/* Figure 1, hovering one component dims the other five */
+.comp-tl > li { transition: opacity 0.2s ease; }
+.comp-tl:has(> li:hover) > li:not(:hover) { opacity: 0.25; }
