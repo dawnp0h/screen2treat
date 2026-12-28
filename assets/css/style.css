@@ -2230,8 +2230,10 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .target-row:has(> li:hover) > li:not(:hover) { opacity: 0.25; }
 
 /* Figure 1, hovering one component dims the other five */
-.comp-tl > li { transition: opacity 0.2s ease; }
-.comp-tl:has(> li:hover) > li:not(:hover) { opacity: 0.25; }
+.comp-tl .cl-t, .comp-tl li::after { transition: opacity 0.2s ease; }
+.comp-tl .cl-n { transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+.comp-tl:has(> li:hover) > li:not(:hover) .cl-t, .comp-tl:has(> li:hover) > li:not(:hover)::after { opacity: 0.25; }
+.comp-tl:has(> li:hover) > li:not(:hover) .cl-n { background: color-mix(in srgb, var(--text) 25%, var(--bg)); border-color: color-mix(in srgb, var(--text) 25%, var(--bg)); }
 
 /* Figure 2 numbers take the same white halo as Figure 1 on hover */
 #pathway-timeline button.tl-num { transition: box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
