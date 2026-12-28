@@ -2224,3 +2224,7 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .goal-chart.hl-ok .gc-key > span:has(.k-over) { opacity: 0.35; }
 .goal-chart.play.hl-over .gc-ok, .goal-chart.hl-over .gc-zone { opacity: 0.22; }
 .goal-chart.hl-over .gc-key > span:has(.k-ok) { opacity: 0.35; }
+
+/* Figure 5, hovering one pillar dims the other two */
+.target-row > li { transition: opacity 0.2s ease; }
+.target-row:has(> li:hover) > li:not(:hover) { opacity: 0.25; }
