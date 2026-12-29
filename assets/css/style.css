@@ -2298,3 +2298,4 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .key-msgs > li::marker { font-size: 0.85rem; }
 @media (max-width: 640px) { .key-msgs p { font-size: 0.92rem; } }
 .key-msgs > li::marker { font-size: 1.35rem; line-height: 1; }
+.key-msgs > li::marker { font-size: 1.85rem; line-height: 1; }
