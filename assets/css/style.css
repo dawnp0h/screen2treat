@@ -2287,3 +2287,6 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .key-msgs > li::marker { color: var(--text); font-size: 1.1rem; }
 .key-msgs .km-lead { font-weight: 600; }
 .key-msgs > li, .key-msgs > li:last-child { border: 0; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+.key-msgs p { font-size: 1.1rem; line-height: 1.6; }
+.key-msgs > li::marker { font-size: 0.95rem; }
+@media (max-width: 640px) { .key-msgs p { font-size: 1rem; } }
