@@ -6,6 +6,7 @@
 
   var NAV = [
     { href: "#about", label: "About", rule: true },
+    { href: "#key-messages", label: "Key Messages" },
     { href: "#the-case", label: "The case" },
     { href: "#objections", label: "Common objections" },
     { href: "#response", label: "Six Components" },

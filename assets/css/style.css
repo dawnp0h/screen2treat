@@ -2272,3 +2272,12 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
   #print-sheet .res-q li { font-size: 11pt; line-height: 1.5; padding-left: 26pt; }
   #print-sheet .res-q h4, #print-sheet .res-list-h { font-family: var(--serif); font-size: 13pt; font-weight: 600; letter-spacing: 0; text-transform: none; margin: 0 0 8pt; }
 }
+
+/* Key Messages */
+.key-msgs { list-style: none; margin: 0.5rem 0 1rem; padding: 0; }
+.key-msgs > li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 1.25rem; align-items: start; padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+.key-msgs > li:last-child { border-bottom: 1px solid var(--rule); }
+.key-msgs .km-n { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--text); color: var(--bg); font-family: var(--sans); font-size: 0.95rem; font-weight: 600; margin-top: 0.15rem; }
+.key-msgs p { margin: 0; font-family: var(--serif); font-size: 1.3rem; line-height: 1.5; color: var(--text); }
+@media (max-width: 640px) { .key-msgs > li { grid-template-columns: 1.9rem 1fr; gap: 0.9rem; } .key-msgs .km-n { width: 1.9rem; height: 1.9rem; font-size: 0.85rem; } .key-msgs p { font-size: 1.1rem; } }
+@media print { .key-msgs .km-n { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
