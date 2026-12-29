@@ -2248,3 +2248,11 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
   #print-sheet .res-q ol { padding-left: 16pt; margin: 0; }
   #print-sheet .res-q li { margin: 0 0 5pt; break-inside: avoid; }
 }
+@media print {
+  #print-sheet .res-q ol { list-style: none; padding-left: 0; counter-reset: rq; }
+  #print-sheet .res-q li { counter-increment: rq; position: relative; padding-left: 26pt; }
+  #print-sheet .res-q li::before { position: absolute; left: 0; top: 0; font-family: var(--sans); font-size: 9.5pt; font-weight: 600; line-height: 1.75; }
+  #print-sheet .res-q ol[data-prefix="G"] li::before { content: "G" counter(rq); }
+  #print-sheet .res-q ol[data-prefix="P"] li::before { content: "P" counter(rq); }
+  #print-sheet .res-q ol[data-prefix="B"] li::before { content: "B" counter(rq); }
+}
