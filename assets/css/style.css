@@ -2290,3 +2290,6 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .key-msgs p { font-size: 1.1rem; line-height: 1.6; }
 .key-msgs > li::marker { font-size: 0.95rem; }
 @media (max-width: 640px) { .key-msgs p { font-size: 1rem; } }
+/* Key Messages in the sans-serif face */
+.key-msgs p { font-family: var(--sans); font-size: 1.05rem; line-height: 1.65; }
+@media (max-width: 640px) { .key-msgs p { font-size: 0.98rem; } }
