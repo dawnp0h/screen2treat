@@ -2256,3 +2256,19 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
   #print-sheet .res-q ol[data-prefix="P"] li::before { content: "P" counter(rq); }
   #print-sheet .res-q ol[data-prefix="B"] li::before { content: "B" counter(rq); }
 }
+
+/* Guiding questions shown first, on screen when a part is expanded and in print */
+#resources .res-q { display: block; margin: 0.25rem 0 1.5rem; }
+#resources .res-collapsed .res-q, #resources .res-collapsed .res-list-h { display: none; }
+#resources .res-q h4, #resources .res-list-h { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); margin: 0 0 0.75rem; }
+#resources .res-q ol { list-style: none; margin: 0; padding: 0; counter-reset: rq; }
+#resources .res-q li { counter-increment: rq; position: relative; padding-left: 2.6rem; margin: 0 0 0.55rem; font-size: 0.95rem; line-height: 1.55; }
+#resources .res-q li::before { position: absolute; left: 0; top: 0.1rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; color: var(--text); }
+#resources .res-q ol[data-prefix="G"] li::before { content: "G" counter(rq); }
+#resources .res-q ol[data-prefix="P"] li::before { content: "P" counter(rq); }
+#resources .res-q ol[data-prefix="B"] li::before { content: "B" counter(rq); }
+@media print {
+  #print-sheet .res-q { margin: 0 0 18pt; break-inside: auto; }
+  #print-sheet .res-q li { font-size: 11pt; line-height: 1.5; padding-left: 26pt; }
+  #print-sheet .res-q h4, #print-sheet .res-list-h { font-family: var(--serif); font-size: 13pt; font-weight: 600; letter-spacing: 0; text-transform: none; margin: 0 0 8pt; }
+}
