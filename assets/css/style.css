@@ -2331,3 +2331,10 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
   .hpv-tl.anim::before { transform: none; }
   .hpv-tl.anim .htl-dot { background: var(--text); animation: none; }
 }
+@keyframes htlBlink {
+  0%   { background: color-mix(in srgb, var(--text) 28%, var(--bg)); }
+  25%  { background: var(--text); }
+  50%  { background: color-mix(in srgb, var(--text) 28%, var(--bg)); }
+  75%  { background: var(--text); }
+  100% { background: var(--text); }
+}
