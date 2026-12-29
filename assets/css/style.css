@@ -2310,3 +2310,24 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .key-msgs > li::before { left: -1.85rem; }
 .key-msgs > li::before { top: calc(0.7rem + (0.95rem * 1.65 - 0.45rem) / 2 - 1px); }
 @media (max-width: 640px) { .key-msgs > li::before { top: calc(0.7rem + (0.92rem * 1.65 - 0.45rem) / 2 - 0.75px); } }
+
+/* HPV timeline animation, the line draws down and each grey node blinks then turns black as the line reaches it */
+.hpv-tl.anim::before { transform-origin: top center; transform: scaleY(0); }
+.hpv-tl.anim.play::before { transform: scaleY(1); transition: transform var(--htl-dur, 3.2s) linear; }
+.hpv-tl.anim .htl-dot { background: color-mix(in srgb, var(--text) 28%, var(--bg)); }
+.hpv-tl.anim.play .htl-dot { animation: htlBlink 0.7s ease-out var(--d, 0s) forwards; }
+@keyframes htlBlink {
+  0%   { background: color-mix(in srgb, var(--text) 28%, var(--bg)); transform: scale(1); }
+  25%  { background: var(--text); transform: scale(1.35); }
+  50%  { background: color-mix(in srgb, var(--text) 28%, var(--bg)); transform: scale(1.05); }
+  75%  { background: var(--text); transform: scale(1.2); }
+  100% { background: var(--text); transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hpv-tl.anim::before { transform: none; transition: none; }
+  .hpv-tl.anim .htl-dot { background: var(--text); animation: none; }
+}
+@media print {
+  .hpv-tl.anim::before { transform: none; }
+  .hpv-tl.anim .htl-dot { background: var(--text); animation: none; }
+}

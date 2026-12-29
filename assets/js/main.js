@@ -2115,3 +2115,29 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
     });
   });
 })();
+
+/* HPV timeline, the line draws down when the timeline comes into view, and each node blinks as the line reaches it */
+(function () {
+  var tl = document.querySelector(".hpv-tl");
+  if (!tl || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var DUR = 3.2;
+  tl.classList.add("anim");
+  tl.style.setProperty("--htl-dur", DUR + "s");
+  function timings() {
+    var r = tl.getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var top = r.top + 0.6 * rem, h = Math.max(r.height - 1.2 * rem, 1);
+    tl.querySelectorAll(".htl-dot").forEach(function (d) {
+      var b = d.getBoundingClientRect(), f = Math.min(Math.max((b.top + b.height / 2 - top) / h, 0), 1);
+      d.style.setProperty("--d", (f * DUR).toFixed(2) + "s");
+    });
+  }
+  timings();
+  window.addEventListener("resize", function () { if (!tl.classList.contains("play")) timings(); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { timings(); tl.classList.add("play"); io.disconnect(); }
+    });
+  }, { threshold: 0.35 });
+  io.observe(tl);
+})();
