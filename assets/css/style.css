@@ -2338,3 +2338,12 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
   75%  { background: var(--text); }
   100% { background: var(--text); }
 }
+
+/* Resources divided into titled sections */
+#resources .res-collapsed .res-secs { display: none; }
+#resources .res-sec { font-family: var(--sans); font-size: 0.9rem; font-weight: 600; color: var(--text); margin: 1.1rem 0 0.5rem; letter-spacing: 0; text-transform: none; }
+#resources .res-secs > .res-sec:first-child { margin-top: 0; }
+@media print {
+  #print-sheet .res-sec { font-family: var(--serif); font-size: 11pt; font-weight: 600; font-style: italic; margin: 10pt 0 4pt; break-after: avoid; }
+  #print-sheet .res-secs > .res-sec:first-child { margin-top: 0; }
+}

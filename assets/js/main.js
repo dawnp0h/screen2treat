@@ -1652,7 +1652,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   }
   window.addEventListener("afterprint", cleanup);
   groups.forEach(function (group) {
-    var list = group.querySelector(".res-list"), sub = group.querySelector(".res-sub");
+    var list = group.querySelector(".res-secs") || group.querySelector(".res-list"), sub = group.querySelector(".res-sub");
     if (list && sub) {
       if (!list.id) list.id = "res-list-" + Math.random().toString(36).slice(2, 8);
       group.classList.add("res-collapsed");
