@@ -2281,3 +2281,4 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .key-msgs p { margin: 0; font-family: var(--serif); font-size: 1.3rem; line-height: 1.5; color: var(--text); }
 @media (max-width: 640px) { .key-msgs > li { grid-template-columns: 1.9rem 1fr; gap: 0.9rem; } .key-msgs .km-n { width: 1.9rem; height: 1.9rem; font-size: 0.85rem; } .key-msgs p { font-size: 1.1rem; } }
 @media print { .key-msgs .km-n { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.key-msgs > li { display: block; }
