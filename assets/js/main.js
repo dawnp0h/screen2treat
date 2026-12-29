@@ -2121,7 +2121,7 @@ document.querySelectorAll(".tl-pop").forEach(function (p) { p.addEventListener("
   var tl = document.querySelector(".hpv-tl");
   if (!tl || !("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var DUR = 3.2;
+  var DUR = 6.5;
   tl.classList.add("anim");
   tl.style.setProperty("--htl-dur", DUR + "s");
   function timings() {

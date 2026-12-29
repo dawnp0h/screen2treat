@@ -2315,7 +2315,7 @@ html[data-theme="dark"] .map-fs { color: var(--text); }
 .hpv-tl.anim::before { transform-origin: top center; transform: scaleY(0); }
 .hpv-tl.anim.play::before { transform: scaleY(1); transition: transform var(--htl-dur, 3.2s) linear; }
 .hpv-tl.anim .htl-dot { background: color-mix(in srgb, var(--text) 28%, var(--bg)); }
-.hpv-tl.anim.play .htl-dot { animation: htlBlink 0.7s ease-out var(--d, 0s) forwards; }
+.hpv-tl.anim.play .htl-dot { animation: htlBlink 1.2s ease-in-out var(--d, 0s) forwards; }
 @keyframes htlBlink {
   0%   { background: color-mix(in srgb, var(--text) 28%, var(--bg)); transform: scale(1); }
   25%  { background: var(--text); transform: scale(1.35); }
